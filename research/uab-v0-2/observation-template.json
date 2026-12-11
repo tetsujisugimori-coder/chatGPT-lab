@@ -1,0 +1,11 @@
+{
+  "schema":"uab2-observation-v1",
+  "recorded_status":"NOT_TESTED",
+  "subject":{"product":null,"device":null,"app_version":null,"os":null,"input_mode":null},
+  "privacy":{"raw_video":"OWNER_PRIVATE","publishable_derivative":"NOT_REVIEWED","contains_secrets":"UNKNOWN"},
+  "source":{"type":"recording-or-screen","reference":null,"sha256":null},
+  "timeline":[{"timestamp_ms":null,"direct_observation":null,"interpretation":null,"evidence":null}],
+  "metrics":{"first_response_ms":null,"confirmed_action_ms":null,"progress_display":null,"tool_visible":null,"clarifying_question":null,"recovery":null,"error":null},
+  "voice":{"transcript_match":null,"recognition_errors":null,"dialogue_continuity":null,"device_outcome_verified":null,"misoperation_guard":null,"voice_naturalness_human_rating":null,"background_sound":null},
+  "environment_controls":["端末・OS・音声設定・言語・回線・雑音・距離","時刻基準と録画開始位置を固定","日常支援は確認可能な無害な操作に限定","読み上げ結果と端末実状態を別に確認","公開用は伏字映像または観察票、原録画は非公開"]
+}

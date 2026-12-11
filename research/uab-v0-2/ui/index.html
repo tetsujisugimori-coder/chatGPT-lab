@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>UAB｜プロンプト研究室</title>
+<style>
+:root{color-scheme:light;--paper:#f4f3ee;--sheet:#fffefa;--ink:#162b32;--sub:#496066;--line:#b6c8c5;--accent:#00665c;--soft:#e3f1eb;--sim:#805812;--sim-bg:#fff0c7;--own:#533878;--own-bg:#f0eafd}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;background:var(--paper);color:var(--ink)}main{width:min(1100px,100% - 28px);margin:auto;padding:20px 0 46px}.hero{background:#10363a;color:#fff;padding:clamp(19px,5vw,54px);border-radius:22px}.tagline{color:#a9e1d0;font-weight:700;font-size:.75rem;letter-spacing:.12em}.hero p{max-width:66ch}
+h1,h2,h3,p{margin:0 0 9px}h1{font-size:clamp(28px,5vw,52px);line-height:1.2}h2{font-size:1.4rem}h3{font-size:1.08rem}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-block:11px;align-items:center}.sheet{padding:clamp(13px,2.7vw,24px);border-radius:14px;background:var(--sheet);border:1px solid var(--line);margin:10px 0;min-width:0}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}}
+label{font-weight:650}input,select,textarea,button{font:inherit;border:1px solid #79938f;border-radius:8px;background:#fff;color:var(--ink);min-height:44px;padding:7px 10px;max-width:100%}textarea{width:100%;min-height:85px;resize:vertical}input[type=text]{width:100%}button{cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{cursor:not-allowed;opacity:.53}:focus-visible{outline:3px solid #aa6000;outline-offset:2px}.sub{color:var(--sub)}.badge{font-size:.8rem;font-weight:700;display:inline-block;border-radius:99px;padding:2px 9px;margin-right:.35em;background:var(--soft);color:#005342}.b-sim{background:var(--sim-bg);color:var(--sim)}.b-own{background:var(--own-bg);color:var(--own)}
+#notices{background:#e8f1ed;border-left:4px solid var(--accent);padding:7px 12px;overflow-wrap:anywhere}pre{margin:5px 0 11px;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#edf3f0;border-radius:8px;min-height:2.5em}summary{cursor:pointer;font-weight:700}dt{font-weight:700;color:var(--sub)}dd{margin-left:0;overflow-wrap:anywhere;margin-bottom:9px}#items{display:grid;gap:8px}#items button{text-align:left;width:100%;overflow-wrap:anywhere}.matrix{display:grid;gap:10px}.matrix article{background:#eff4ef;border-radius:10px;padding:10px;overflow-wrap:anywhere}input[type=file]{width:100%}[hidden]{display:none!important}
+</style></head><body><main>
+<header class="hero"><p class="tagline">UAB RESEARCH PORTAL · PHASE 2</p><h1>プロンプト研究室</h1><p>指示を組み立てる。版と応答を比べる。どこまで測れたかを、根拠と一緒に残す。</p><p>このページは実行・送信・自動保存をしません。取込記録の系列は入力元の申告であり、独自実測の証明とは別です。</p></header>
+<nav class="controls" aria-label="研究室の画面"><button data-view="library" aria-pressed="true">記録を探す</button><button data-view="author" aria-pressed="false">指示を組み立てる</button><button data-view="matrix" aria-pressed="false">比較マトリクス</button><button data-view="files" aria-pressed="false">JSONで持ち出す</button></nav>
+<p id="notices" role="status">操作待ち。実在の会話・個人情報は入力しないでください。</p>
+<section id="library"><div class="cols">
+<aside class="sheet"><h2>記録を探す</h2><div class="controls"><label for="kind">根拠の種別</label><select id="kind"><option value="">すべて</option><option value="public">公開資料</option><option value="own">独自試験</option><option value="sim">合成対照</option></select></div><label for="search">題名・ID・出所・本文</label><input id="search" type="text" placeholder="例：UAB-DEMO-01"><p id="count" class="sub"></p><div id="items"></div></aside>
+<article class="sheet"><h2 id="record-title">記録未選択</h2><div id="record"></div></article>
+</div></section>
+<section id="author" class="sheet" hidden><h2>指示を組み立てる</h2><p>入力はこのタブのメモリだけに置かれます。すぐ試したいときは下の合成入力を使ってください。</p><label for="title">記録の題名</label><input id="title" type="text" maxlength="200">
+<div class="cols"><div><label for="goal">目的</label><textarea id="goal"></textarea></div><div><label for="context">文脈・根拠</label><textarea id="context"></textarea></div><div><label for="constraints">制約</label><textarea id="constraints"></textarea></div><div><label for="format">出力形式</label><textarea id="format"></textarea></div></div>
+<div class="cols"><div><label for="hypothesis">仮説</label><textarea id="hypothesis"></textarea></div><div><label for="criterion">判定条件</label><textarea id="criterion"></textarea></div></div>
+<label for="comparison">比較用の旧版指示（任意）</label><textarea id="comparison"></textarea><div class="cols"><div><label for="before">旧版応答の手動貼付け（任意）</label><textarea id="before"></textarea></div><div><label for="after">新版応答の手動貼付け（任意）</label><textarea id="after"></textarea></div></div>
+<h3>組み立てた指示</h3><pre id="assembled">未入力</pre><div class="controls"><button id="example">合成例を入力</button><button id="copyDraft">指示をコピー</button><button class="primary" id="register">合成記録として追加</button><button id="undo" disabled>直前の変更を取り消す</button></div>
+</section>
+<section id="matrix" class="sheet" hidden><h2>比較マトリクス</h2><p>公開資料・独自試験・合成対照は集計せず、行ごとに来歴を保持します。違う条件・指標は同じ順位表にまとめません。</p><div id="matrixrows" class="matrix"></div></section>
+<section id="files" class="sheet" hidden><h2>JSONの取込・書出し</h2><p>取込は既存記録を置き換えず、重複IDが一つでもあれば全件を拒否します。書出しには画面内のすべての本文が含まれます。個人原稿・秘密を入れないでください。</p><label for="file">最大512 KiBのJSONファイル</label><input type="file" id="file" accept=".json,application/json"><div class="controls"><button id="load">選んだファイルを取込</button><button id="save">JSONを書出し</button><button id="undoFiles" disabled>直前の変更を取り消す</button><button id="reset">同梱記録に戻す</button></div><details><summary>記録の区分</summary><p>公開資料：根拠資料の記述。独自試験：個別に記録した観測。合成対照：例題や人工データのみ。取込の種類・来歴は入力者の申告で、ページが外部検証したものではありません。</p></details></section>
+<details id="copyFallback" class="sheet" hidden><summary>手動でコピー</summary><label for="clip">選択したテキスト</label><textarea id="clip" readonly></textarea></details>
+</main>
+<script id="embedded" type="application/json">{"schema":"uab2-portal-v1","records":[{"id":"UAB-DEMO-01","title":"合成例：出力形式を後置と前置で比べる","kind":"sim","prompt":"架空の曲輪案を2行で比較。日本語で、1行に1案。","blocks":{"goal":"架空の曲輪案を2案比べる","constraints":"根拠のない史実を断定しない","format":"日本語で1行に1案"},"hypothesis":"出力形式を最初に固定すると行数の逸脱を減らせるか。","criterion":"回答を実行した場合に、非空行が2行で各行に1案だけあるか。","conditions":"市販モデルでの試験はしていません。回答例は人工生成した表示用文字列。","source":"UAB 第2次・合成UI対照。外部参照なし。","versions":[{"id":"late","label":"A：条件を後置","prompt":"架空の曲輪案を2案比べる。日本語で各1行。","answer":"A：地形に沿う\nB：短い連絡路"},{"id":"early","label":"B：条件を前置","prompt":"日本語2行、各行に1案。架空の曲輪案を比べる。","answer":"A：地形に沿う\nB：短い連絡路"}],"observations":[{"model":"実モデルは未実行","metric":"行数の適合率","status":"NOT_TESTED"}]}]}</script>
+<script>
+"use strict";
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const $=id=>document.getElementById(id);
+const labels={public:'公開資料',own:'独自試験',sim:'合成対照'};
+const typeSet=new Set(['public','own','sim']);
+const statuses=new Set(['PASS','FAIL','PARTIAL','UNKNOWN','NOT_TESTED','N/A','HOLD','BLOCKED']);
+const texts=['goal','context','constraints','format'];
+const jp={goal:'目的',context:'文脈・根拠',constraints:'制約',format:'出力形式'};
+function string(v,max=16000,required=false){if(v===undefined&&!required)return '';if(typeof v!=='string'||v.length>max||(required&&!v.trim()))throw Error('文字列の形式か長さが不正です');return v;}
+function capture(v){if(v===null||v===undefined)return null;return string(v);}
+function captureText(v){return v===null?'UNKNOWN：未記録':v===''?'（空文字を記録）':v;}
+function object(v){if(!v||typeof v!=='object'||Array.isArray(v))throw Error('記録の形式が不正です');return v;}
+function list(v,limit){if(v===undefined)return [];if(!Array.isArray(v)||v.length>limit)throw Error('配列の形式か件数が不正です');return v;}
+function token(v){const t=string(v,150,true);if(!/^[a-zA-Z0-9_.:-]+$/.test(t))throw Error('IDに未対応文字があります');return t;}
+function unique(rows){if(new Set(rows.map(r=>r.id)).size!==rows.length)throw Error('IDが重複しています');return rows;}
+function observe(v){
+ object(v);if(!statuses.has(v.status))throw Error('観測の判定語が不正です');
+ const missing=v.value===undefined||v.value===null||v.value==='';
+ if(!missing&&typeof v.value!=='string'&&(typeof v.value!=='number'||!Number.isFinite(v.value)))throw Error('観測値の形式が不正です');
+ return {model:string(v.model,200),metric:string(v.metric,200),status:v.status,value:missing||['UNKNOWN','NOT_TESTED','N/A','HOLD','BLOCKED'].includes(v.status)?null:v.value};
+}
+function validate(o){
+ object(o);if(o.schema!=='uab2-portal-v1'||!Array.isArray(o.records))throw Error('対象外のJSON形式です');
+ return unique(list(o.records,200).map(input=>{
+ const r=object(input);if(!typeSet.has(r.kind))throw Error('出所区分は必須です');
+ const b=r.blocks===undefined?{}:object(r.blocks);
+ return {id:token(r.id),title:string(r.title,200,true),kind:r.kind,prompt:string(r.prompt),blocks:Object.fromEntries(texts.map(k=>[k,string(b[k],4000)])),versions:unique(list(r.versions,20).map(v=>{object(v);return {id:token(v.id),label:string(v.label,200,true),prompt:capture(v.prompt),answer:capture(v.answer)};})),hypothesis:string(r.hypothesis,4000),criterion:string(r.criterion,4000),source:string(r.source,4000),conditions:string(r.conditions,4000),observations:list(r.observations,100).map(observe)};
+ }));
+}
+const seed=validate(JSON.parse($('embedded').textContent));
+let data=seed.slice(), selected=seed[0]?.id, last=null;
+const msg=s=>$('notices').textContent=s;
+const badge=kind=>{const b=el('span',labels[kind]);b.className='badge b-'+kind;return b;};
+function switchTo(view){for(const b of document.querySelectorAll('[data-view]')){const active=b.dataset.view===view;b.setAttribute('aria-pressed',String(active));$(b.dataset.view).hidden=!active;}if(view==='matrix')renderMatrix();}
+for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>switchTo(b.dataset.view);
+function addField(dl,key,val){dl.append(el('dt',key),el('dd',val||'UNKNOWN：未記録'));}
+async function copy(value){if(!value){msg('コピー対象がありません。');return;}try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(value);$('copyFallback').hidden=true;msg('クリップボードにコピーしました。');}catch{$('copyFallback').hidden=false;$('copyFallback').open=true;$('clip').value=value;$('clip').focus();$('clip').select();msg('自動コピーは使用できません。選択済みの欄を端末でコピーしてください。');}}
+function renderRecord(r){
+ const box=$('record');box.replaceChildren();$('record-title').textContent=r?r.title:'記録未選択';if(!r)return;
+ const title=el('p');title.append(badge(r.kind),document.createTextNode(r.id));box.append(title);
+ const dl=el('dl');addField(dl,'根拠・出所',r.source);addField(dl,'実行条件・限界',r.conditions);addField(dl,'研究仮説',r.hypothesis);addField(dl,'判定条件',r.criterion);box.append(dl);
+ const p=el('pre',r.prompt||'UNKNOWN：未記録');const b=el('button','記録の指示をコピー');b.disabled=!r.prompt;b.onclick=()=>copy(r.prompt);box.append(el('h3','指示本文'),p,b);
+ if(!r.versions.length){box.append(el('p','比較版なし。'));return;}
+ const row=el('div');row.className='cols';const inputs=[];const cards=[];
+ for(const [i,t] of ['比較A','比較B'].entries()){
+ const wrap=el('div'), l=el('label',t), s=el('select');s.id='version-'+i;l.htmlFor=s.id;
+ for(const v of r.versions)s.add(new Option(v.label,v.id));
+ s.selectedIndex=i&&r.versions.length>1?1:0;const v=el('div');inputs.push(s);cards.push(v);wrap.append(l,el('br'),s,v);row.append(wrap);
+ }
+ const diff=el('div');diff.id='line-diff';
+ function compareLines(a,b){if(a===null||b===null)return 'UNKNOWN：一方または両方が未記録';if(a===b)return '完全一致';const as=a.split('\n'),bs=b.split('\n'),outputs=[];let total=0;for(let i=0;i<Math.max(as.length,bs.length);i++){if(as[i]===bs[i])continue;total++;if(outputs.length<30)outputs.push((i+1)+'行｜A: '+(as[i]===undefined?'（行なし）':JSON.stringify(as[i]))+' / B: '+(bs[i]===undefined?'（行なし）':JSON.stringify(bs[i])));}return '位置で比較：差のある行 '+total+' 件'+(total>30?'（先頭30件）':'')+'\n'+outputs.join('\n');}
+ function comparison(){const vs=inputs.map(select=>r.versions.find(x=>x.id===select.value));vs.forEach((v,i)=>cards[i].replaceChildren(el('p','指示'),el('pre',captureText(v.prompt)),el('p','応答（保存された文字列）'),el('pre',captureText(v.answer))));diff.replaceChildren(el('h3','行の差を確認'),el('p','同じ行番号の文字列を比較します。挿入・削除の整列や品質採点は行いません。'),el('p','指示の差'),el('pre',compareLines(vs[0].prompt,vs[1].prompt)),el('p','応答の差'),el('pre',compareLines(vs[0].answer,vs[1].answer)));}
+ for(const select of inputs)select.onchange=comparison;comparison();box.append(el('h3','指示と応答を並べる'),row,diff);
+}
+function renderLibrary(){
+ const q=$('search').value.toLocaleLowerCase(), k=$('kind').value;
+ const show=data.filter(r=>(!k||r.kind===k)&&(!q||[r.title,r.id,r.source,r.prompt].join('\n').toLocaleLowerCase().includes(q)));
+ $('count').textContent=show.length+'件／全'+data.length+'件';
+ if(!show.some(r=>r.id===selected))selected=show[0]?.id;
+ $('items').replaceChildren(...show.map(r=>{const b=el('button');b.append(badge(r.kind),document.createTextNode(r.title));b.setAttribute('aria-pressed',String(r.id===selected));b.onclick=()=>{selected=r.id;renderLibrary();Array.from($('items').children).find(n=>n.getAttribute('aria-pressed')==='true')?.focus();};return b;}));renderRecord(show.find(r=>r.id===selected));
+}
+function renderMatrix(){
+ const box=$('matrixrows');box.replaceChildren();
+ for(const r of data){const a=el('article'), p=el('p');p.append(badge(r.kind),document.createTextNode(r.id+'｜'+r.title));a.append(p);
+ const d=el('dl');addField(d,'条件',r.conditions);addField(d,'出所',r.source);a.append(d);
+ if(!r.observations.length)a.append(el('p','UNKNOWN：観測記録なし'));
+ else for(const o of r.observations)a.append(el('p',(o.model||'モデル未記録')+' / '+(o.metric||'指標未記録')+'｜'+o.status+'｜'+(o.value===null?'数値なし':String(o.value))));
+ box.append(a);}
+ if(!data.length)box.append(el('p','記録なし。'));
+}
+function remember(){last={data:data.slice(),selected};$('undo').disabled=$('undoFiles').disabled=false;}
+function undo(){if(!last)return;data=last.data;selected=last.selected;last=null;$('undo').disabled=$('undoFiles').disabled=true;renderLibrary();renderMatrix();msg('直前の変更を取り消しました。');}
+$('undo').onclick=$('undoFiles').onclick=undo;
+$('kind').onchange=$('search').oninput=renderLibrary;
+function make(){return texts.filter(k=>$(k).value.trim()).map(k=>'【'+jp[k]+'】\n'+$(k).value).join('\n\n');}
+function showDraft(){$('assembled').textContent=make()||'未入力';}
+for(const k of texts)$(k).oninput=showDraft;
+$('copyDraft').onclick=()=>copy(make());
+$('example').onclick=()=>{
+ if(texts.concat(['title','hypothesis','criterion','comparison','before','after']).some(k=>$(k).value.trim())){msg('既存入力を保護するため、自動上書きしません。空欄のフォームで使ってください。');return;}
+ $('title').value='合成例：CSVの見出し';$('goal').value='架空の整理台帳を2行作る';$('context').value='架空データのみ。';$('constraints').value='固有名詞は使わない。';$('format').value='品名,数 のCSV。ヘッダーは1行。';$('hypothesis').value='ヘッダーを示すと列名の揺れが減る。';$('criterion').value='列名・順序・行数が指定と一致。';showDraft();msg('合成例をフォームに入れました。未登録です。');
+};
+$('register').onclick=()=>{try{
+ if(!make().trim())throw Error('少なくとも1つの指示ブロックを入力してください');
+ let n=1;while(data.some(r=>r.id==='UAB-LOCAL-'+n))n++;
+ const versions=[];if($('comparison').value||$('before').value)versions.push({id:'previous',label:'旧版',prompt:$('comparison').value||null,answer:$('before').value||null});versions.push({id:'current',label:'新版',prompt:make(),answer:$('after').value||null});
+ const [row]=validate({schema:'uab2-portal-v1',records:[{id:'UAB-LOCAL-'+n,title:$('title').value,kind:'sim',prompt:make(),blocks:Object.fromEntries(texts.map(k=>[k,$(k).value])),hypothesis:$('hypothesis').value,criterion:$('criterion').value,source:'このブラウザーで手入力（未検証）',conditions:'応答は手動貼付け。このページは実行・測定しません。',versions}]});
+ if(data.length>=200)throw Error('記録上限200件');
+ remember();data=[...data,row];selected=row.id;$('kind').value='';$('search').value='';renderLibrary();switchTo('library');msg('合成記録を追加しました。JSONに書き出すまで永続保存されません。');
+ }catch(e){msg('停止：'+e.message);}};
+let loading=false;
+$('load').onclick=async()=>{if(loading)return;loading=true;try{const f=$('file').files[0];if(!f)throw Error('ファイルを選択してください');if(f.size>524288)throw Error('最大512 KiBです');const str=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());const rows=validate(JSON.parse(str));if(!rows.length)throw Error('取り込む記録がありません');if(data.length+rows.length>200)throw Error('記録上限200件');unique([...data,...rows]);remember();data=[...data,...rows];renderLibrary();renderMatrix();msg(rows.length+'件を取り込みました。来歴の表示は申告内容です。');}catch(e){msg('取込せず停止：'+e.message);}finally{loading=false;}};
+$('save').onclick=()=>{const b=new Blob([JSON.stringify({schema:'uab2-portal-v1',records:data},null,2)+'\n'],{type:'application/json'});if(b.size>524288){msg('書出し停止：512 KiBを超えました。');return;}const href=URL.createObjectURL(b);const a=el('a');a.href=href;a.download='uab2-research.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),30000);msg('JSONのダウンロードを要求しました。');};
+$('reset').onclick=()=>{remember();data=seed.slice();selected=seed[0]?.id;$('search').value=$('kind').value='';renderLibrary();renderMatrix();msg('同梱記録に戻しました。取り消せます。');};
+renderLibrary();renderMatrix();
+</script></body></html>
