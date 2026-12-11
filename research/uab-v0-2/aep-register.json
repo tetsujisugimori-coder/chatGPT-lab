@@ -1,0 +1,31 @@
+{
+  "schema":"uab2-aep-registry-v1",
+  "availability_note":"登録は利用可能や実測済みを意味しない。契約・上限・料金は今回照合なし。",
+  "assessment_axes":["知能","実行能力","信頼性","操作性","経済性"],
+  "tracks":["公開評価","独自実測","実行環境","行動観察","プロンプト研究"],
+  "candidates":[
+    {"product":"ChatGPT","paths":["Chat","Work Cloud","Work Local","音声","API（別記録）"]},
+    {"product":"Codex","paths":["Codex Cloud","Codex Local","開発エージェント"]},
+    {"product":"Gemini","paths":["Web","Live","API（未起動）"]},
+    {"product":"Claude","paths":["Web","Claude Code","API（未起動）"]},
+    {"product":"Microsoft Copilot","paths":["Web","Microsoft 365（契約別）"]},
+    {"product":"GitHub Copilot","paths":["VS Code","CLI","GitHub"]},
+    {"product":"Siri","paths":["iPhone","音声・端末操作"]},
+    {"product":"Grok","paths":["Web","API（未起動）"]},
+    {"product":"Perplexity","paths":["Web","引用・検索"]},
+    {"product":"DeepSeek","paths":["Web","API（未起動）"]},
+    {"product":"Ollama","paths":["Local","モデル・量子化・機材を別記"]},
+    {"product":"八兵衛","paths":["Dot","親→別サブエージェント"]}
+  ],
+  "execution":[{
+    "id":"UAB2-DOT-DELEGATE-NOFORK-01",
+    "model":{"name":"UNKNOWN","reasoning":"UNKNOWN","internal_parameters":"UNKNOWN"},
+    "product":{"observed":"親から別担当への指示→最終結果","contract":"管理された既存経路。有料API未使用"},
+    "mode":{"observed":"Dot サブエージェント","settings":"fork_turns=none"},
+    "state":{"inherited_conversation":"not requested","hidden_context":"UNKNOWN"},
+    "tools":{"used_for_response":"観測なし","available_permissions":"UNKNOWN"},
+    "environment":{"assigned":"Dot Cloud側の委任","subject_OS":"NOT_TESTED"},
+    "orchestration":{"actors":"統括／事前採点担当／解答担当","runner_status":"OWN_AI_RESPONSE"}
+  }],
+  "economics":{"charge_trigger":"有料API未起動","tokens":"UNKNOWN","inference_only_latency":"UNKNOWN","plan_limit":"UNKNOWN","speed_comparison":"NOT_TESTED"}
+}
