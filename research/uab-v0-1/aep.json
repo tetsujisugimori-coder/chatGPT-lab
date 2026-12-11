@@ -1,0 +1,371 @@
+[
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-0",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Chat",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-1",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Work Cloud",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-2",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Work Local",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-3",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Hybrid",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-4",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Codex Cloud",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-5",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Codex Local",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-6",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "API",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "orchestration": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17"
+    ]
+  },
+  {
+    "schema": "0.1",
+    "kind": "aep",
+    "id": "aep-7",
+    "layers": {
+      "model": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "product": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "mode": {
+        "status": "PASS",
+        "value": "Dot Cloud (この試作)",
+        "basis": "実行構成の登録名称。利用可能性を意味しない"
+      },
+      "state": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "tools": {
+        "status": "UNKNOWN",
+        "value": null,
+        "basis": "今回の固定試験なし"
+      },
+      "environment": {
+        "status": "PASS",
+        "value": "Debian 13 / Python 3.12.16",
+        "basis": "shell version and os-release"
+      },
+      "orchestration": {
+        "status": "PASS",
+        "value": "八兵衛と別担当",
+        "basis": "親子作業記録"
+      }
+    },
+    "observed_at": "2026-12-11T22:43:00Z",
+    "evidence": [
+      "Issue #17",
+      "今回の実行ログ"
+    ]
+  }
+]

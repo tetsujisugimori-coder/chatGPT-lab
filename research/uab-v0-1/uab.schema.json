@@ -1,0 +1,648 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UAB v0.1 record",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/aep"
+    },
+    {
+      "$ref": "#/$defs/definition"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/run"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/public"
+    },
+    {
+      "$ref": "#/$defs/observation"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    },
+    {
+      "$ref": "#/$defs/transition"
+    },
+    {
+      "$ref": "#/$defs/comparison"
+    }
+  ],
+  "$defs": {
+    "aep": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "layers",
+        "observed_at",
+        "evidence"
+      ],
+      "properties": {
+        "layers": {
+          "type": "object",
+          "required": [
+            "model",
+            "product",
+            "mode",
+            "state",
+            "tools",
+            "environment",
+            "orchestration"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "model": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "product": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "mode": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "state": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "tools": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "environment": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "orchestration": {
+              "type": "object",
+              "required": [
+                "value",
+                "status",
+                "basis"
+              ],
+              "properties": {
+                "value": {},
+                "status": {
+                  "enum": [
+                    "PASS",
+                    "UNKNOWN",
+                    "NOT_APPLICABLE",
+                    "NOT_TESTED"
+                  ]
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "evidence": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "aep"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "category",
+        "input",
+        "oracle",
+        "version"
+      ],
+      "properties": {
+        "category": {},
+        "input": {},
+        "oracle": {},
+        "version": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "definition"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "definition",
+        "aep",
+        "scope",
+        "timeout_ms",
+        "authorization"
+      ],
+      "properties": {
+        "definition": {},
+        "aep": {},
+        "scope": {},
+        "timeout_ms": {},
+        "authorization": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "plan"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "plan",
+        "attempt",
+        "started_at",
+        "status",
+        "maturity",
+        "evidence"
+      ],
+      "properties": {
+        "plan": {},
+        "attempt": {},
+        "started_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "HOLD",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_TESTED",
+            "UNSUPPORTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "maturity": {},
+        "evidence": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "run"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "run",
+        "score",
+        "status",
+        "series"
+      ],
+      "properties": {
+        "run": {},
+        "score": {},
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PARTIAL",
+            "HOLD",
+            "BLOCKED",
+            "UNKNOWN",
+            "NOT_TESTED",
+            "UNSUPPORTED",
+            "NOT_APPLICABLE"
+          ]
+        },
+        "series": {
+          "enum": [
+            "OFFICIAL_SELF",
+            "INDEPENDENT",
+            "BENCHMARK_OPERATOR",
+            "OWN_MEASURED",
+            "OBSERVATION",
+            "SYNTHETIC"
+          ]
+        },
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "result"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "public": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "source",
+        "source_url",
+        "series",
+        "subject",
+        "benchmark",
+        "version",
+        "dataset",
+        "scope",
+        "effort",
+        "tools",
+        "trials",
+        "scoring",
+        "unit",
+        "direction",
+        "value",
+        "evaluation_date",
+        "observed_at",
+        "evaluator"
+      ],
+      "properties": {
+        "source": {},
+        "source_url": {},
+        "series": {
+          "enum": [
+            "OFFICIAL_SELF",
+            "INDEPENDENT",
+            "BENCHMARK_OPERATOR"
+          ]
+        },
+        "subject": {},
+        "benchmark": {},
+        "version": {},
+        "dataset": {},
+        "scope": {},
+        "effort": {},
+        "tools": {},
+        "trials": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "scoring": {},
+        "unit": {},
+        "direction": {
+          "enum": [
+            "higher",
+            "lower"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "evaluation_date": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "evaluator": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "public"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "mode",
+        "source_kind",
+        "observed_at",
+        "direct",
+        "interpretation",
+        "hypotheses",
+        "unknown",
+        "next_tests",
+        "sharing",
+        "redaction"
+      ],
+      "properties": {
+        "mode": {},
+        "source_kind": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "direct": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interpretation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypotheses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknown": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_tests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sharing": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "redaction": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "observation"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "sha256",
+        "size",
+        "origin",
+        "retrieved_at",
+        "custody"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "origin": {},
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "custody": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "evidence"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "before",
+        "after",
+        "reason",
+        "observed_at",
+        "evidence"
+      ],
+      "properties": {
+        "before": {},
+        "after": {},
+        "reason": {},
+        "observed_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "Z$"
+        },
+        "evidence": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "transition"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "left",
+        "right",
+        "axis",
+        "verdict",
+        "reasons"
+      ],
+      "properties": {
+        "left": {},
+        "right": {},
+        "axis": {},
+        "verdict": {},
+        "reasons": {},
+        "schema": {
+          "const": "0.1"
+        },
+        "kind": {
+          "const": "comparison"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        }
+      }
+    }
+  }
+}
