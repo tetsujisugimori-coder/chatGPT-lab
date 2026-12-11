@@ -1,0 +1,246 @@
+{
+  "products": {
+    "OpenAI": [
+      "ChatGPT",
+      "GPT/API",
+      "Astra",
+      "Work",
+      "Codex",
+      "八兵衛"
+    ],
+    "Google": [
+      "Gemini",
+      "Gemini Live",
+      "Antigravity",
+      "Google Assistant"
+    ],
+    "Anthropic": [
+      "Claude",
+      "Claude Code"
+    ],
+    "Microsoft": [
+      "Microsoft 365 Copilot",
+      "GitHub Copilot",
+      "Windows統合AI"
+    ],
+    "xAI": [
+      "Grok"
+    ],
+    "DeepSeek": [
+      "DeepSeek"
+    ],
+    "Apple": [
+      "Siri",
+      "Apple Intelligence"
+    ],
+    "Amazon": [
+      "Alexa"
+    ],
+    "Local": [
+      "Ollama"
+    ],
+    "その他": [
+      "その他エージェント"
+    ]
+  },
+  "sources": [
+    [
+      "OpenAI",
+      "https://openai.com/index/",
+      "公式／カード",
+      "閲覧、手動票実績",
+      "再配布未確認"
+    ],
+    [
+      "Google DeepMind",
+      "https://deepmind.google/models/",
+      "公式モデル",
+      "候補",
+      "個別確認"
+    ],
+    [
+      "Anthropic",
+      "https://www.anthropic.com/research",
+      "公式研究",
+      "候補",
+      "個別確認"
+    ],
+    [
+      "Microsoft",
+      "https://www.microsoft.com/en-us/research/",
+      "公式研究",
+      "候補",
+      "個別確認"
+    ],
+    [
+      "Apple",
+      "https://machinelearning.apple.com/",
+      "公式研究",
+      "候補",
+      "個別確認"
+    ],
+    [
+      "Artificial Analysis",
+      "https://artificialanalysis.ai/data-api/docs",
+      "独立API評価",
+      "API鍵未使用",
+      "利用規約とData Platform条件。自動取得・再配布未承認"
+    ],
+    [
+      "LMArena",
+      "https://arena.ai/leaderboard",
+      "ユーザー比較",
+      "候補",
+      "投票母集団・比較方式の版を固定"
+    ],
+    [
+      "SWE-bench",
+      "https://www.swebench.com/verified.html",
+      "解決率",
+      "手動票実績",
+      "ハーネスと対象範囲を固定。汚染懸念"
+    ],
+    [
+      "LiveBench",
+      "https://livebench.ai/",
+      "継続更新型評価",
+      "初期HTMLはJS必要、数値未取得",
+      "スコア・リリース別に確認"
+    ],
+    [
+      "Hugging Face",
+      "https://huggingface.co/datasets",
+      "データ・公開評価",
+      "候補",
+      "リポジトリ単位で許諾確認"
+    ],
+    [
+      "arXiv",
+      "https://arxiv.org/",
+      "論文",
+      "候補",
+      "版・個別ライセンスを保存"
+    ],
+    [
+      "METR",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+      "独立RCT",
+      "手動票実績",
+      "作業体系比較、モデル単体評価不可"
+    ]
+  ],
+  "domains": [
+    {
+      "id": "UB-01",
+      "label": "知識"
+    },
+    {
+      "id": "UB-02",
+      "label": "推論"
+    },
+    {
+      "id": "UB-03",
+      "label": "プログラミング"
+    },
+    {
+      "id": "UB-04",
+      "label": "調査"
+    },
+    {
+      "id": "UB-05",
+      "label": "長文理解"
+    },
+    {
+      "id": "UB-06",
+      "label": "画像理解"
+    },
+    {
+      "id": "UB-07",
+      "label": "動画理解"
+    },
+    {
+      "id": "UB-08",
+      "label": "音声理解"
+    },
+    {
+      "id": "UB-09",
+      "label": "視覚表現"
+    },
+    {
+      "id": "UB-10",
+      "label": "工学設計"
+    },
+    {
+      "id": "UB-11",
+      "label": "外部連携"
+    },
+    {
+      "id": "UB-12",
+      "label": "自律実行"
+    },
+    {
+      "id": "UB-13",
+      "label": "分業"
+    },
+    {
+      "id": "UB-14",
+      "label": "障害復旧"
+    },
+    {
+      "id": "UB-15",
+      "label": "規約遵守"
+    },
+    {
+      "id": "UB-16",
+      "label": "実行信頼性"
+    },
+    {
+      "id": "UB-17",
+      "label": "保存信頼性"
+    },
+    {
+      "id": "UB-18",
+      "label": "経済性"
+    },
+    {
+      "id": "UB-19",
+      "label": "再現性"
+    },
+    {
+      "id": "UB-20",
+      "label": "操作性"
+    },
+    {
+      "id": "UB-21",
+      "label": "音声操作"
+    },
+    {
+      "id": "UB-22",
+      "label": "OS操作"
+    },
+    {
+      "id": "UB-23",
+      "label": "日常生活支援"
+    },
+    {
+      "id": "UB-24",
+      "label": "文脈保持"
+    },
+    {
+      "id": "UB-25",
+      "label": "外部AI委任"
+    },
+    {
+      "id": "UB-26",
+      "label": "オフライン能力"
+    },
+    {
+      "id": "UB-27",
+      "label": "プライバシー"
+    },
+    {
+      "id": "UB-28",
+      "label": "アクセシビリティ"
+    }
+  ]
+}
