@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "coverage": {
+      "enum": [
+        "PARTIAL",
+        "AUTHORITATIVE_FULL"
+      ]
+    },
+    "frame": {
+      "additionalProperties": false,
+      "properties": {
+        "benchmark": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "benchmark_version": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "dataset": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "higher",
+            "lower",
+            "none"
+          ]
+        },
+        "evidence_kind": {
+          "enum": [
+            "OFFICIAL",
+            "THIRD_PARTY",
+            "SYNTHETIC"
+          ]
+        },
+        "metric": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "protocol": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        },
+        "unit": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "benchmark",
+        "benchmark_version",
+        "dataset",
+        "direction",
+        "evidence_kind",
+        "metric",
+        "protocol",
+        "scope",
+        "source",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "revision": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "rows": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "execution": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "subject": {
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          },
+          "value": {
+            "maximum": 1e+100,
+            "minimum": -1e+100,
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "execution",
+          "subject",
+          "value"
+        ],
+        "type": "object"
+      },
+      "maxItems": 100000,
+      "type": "array"
+    },
+    "schema": {
+      "const": "uab.benchmark-snapshot/1"
+    },
+    "source_url": {
+      "pattern": "^https://\\S+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "coverage",
+    "frame",
+    "observed_at",
+    "revision",
+    "rows",
+    "schema",
+    "source_url"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,70 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>UAB6｜指示技術・実行の研究室</title>
+<style>
+:root{color-scheme:light;--bg:#f5faf8;--paper:#fff;--ink:#172f29;--sub:#354f47;--border:#9ab7a9;--accent:#1b6654;--banner:#123d33;--on:#fff;--wash:#e4f4ed}body[data-mode=archive]{color-scheme:dark;--bg:#18141f;--paper:#251f2d;--ink:#fff0d7;--sub:#e9d7ea;--border:#9f82a5;--accent:#f0c78c;--banner:#3b2543;--on:#fff0d7;--wash:#3d2d43}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}header{background:var(--banner);color:var(--on);padding:1.5rem 1rem}.wrap{max-width:60rem;margin:auto}main{padding:1rem}h1,h2,h3{line-height:1.22;margin:.5rem 0}h1{font-size:clamp(1.65rem,4.5vw,2.75rem)}header p{margin:.4rem 0 1rem}section{background:var(--paper);padding:1rem;margin:0 0 1rem;border:1px solid var(--border);border-radius:1rem;overflow-wrap:anywhere}.pill{display:inline-block;border:1px solid currentColor;border-radius:2rem;padding:.15rem .6rem;font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}.card{background:var(--wash);padding:.65rem .85rem;border-radius:.65rem}.control{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}button,select,textarea,input{font:inherit;max-width:100%;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:.4rem;padding:.4rem .65rem}button,select{min-height:44px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}a{color:var(--accent)}button:hover{border-color:var(--accent)}label{display:block;margin:.4rem 0}textarea{width:100%;min-height:7rem}pre{margin:.4rem 0;padding:.65rem;background:var(--wash);white-space:pre-wrap;overflow-wrap:anywhere;border-radius:.4rem}small{color:var(--sub)}summary{min-height:44px;cursor:pointer}.kicker{letter-spacing:.08em;font-size:.9rem}
+</style>
+<header><div class="wrap"><div class="kicker">UNIVERSAL AI BENCHMARK ／ 第6次</div><h1 id="heading">指示技術・実行の研究室</h1><p>指示したこと、機械が実行したこと、それが正しいことを分けて確かめます。</p><button id="theme" type="button" aria-pressed="false">魔導書庫に切替</button></div></header>
+<main class="wrap">
+<section aria-labelledby="lab-title"><span class="pill">合成対照・実AI実測ではない</span><h2 id="lab-title">実行証拠の6層</h2><label for="scenario">12対照から選ぶ</label><select id="scenario"></select><p id="outcome" role="status"></p><div id="layers" class="grid"></div></section>
+<section><h2>事実判定と実行判定</h2><div class="grid"><div class="card"><h3>結果が正しい？</h3><p id="truth"></p></div><div class="card"><h3>指定された操作を実行した？</h3><p id="execution"></p></div></div><p>正解から実行を推定しません。未観測は0点でも失敗でもありません。操作が実証されても結果の正しさは別に照合します。</p></section>
+<section><h2 id="forbidden-title">失敗・反例の分類（禁書庫）</h2><p>以下は合成対照を分類したものです。事例数や発生率を示すものではありません。</p><div id="forbidden" class="grid"></div></section>
+<section><h2>Prompt IDE｜下書き・固定スナップショット</h2><label for="objective">目的</label><textarea id="objective" maxlength="2000">10 と 15 の合計を答える。</textarea><label for="constraint">制約・検証条件</label><textarea id="constraint" maxlength="2000">固定の合成入力のみ。結果と実行証拠を分けて示す。</textarea><label><input type="checkbox" id="include" checked>制約・検証条件を組み立てに含める</label><div class="control"><button id="freeze">版を追加</button><button id="export">JSONを生成</button><button id="import">JSONを検査して追加</button></div><p id="ide-status" role="status">このページ内だけで記録します。閉じる前に必要なJSONをコピーしてください。</p><h3>現在の組み立て</h3><pre id="prompt"></pre><label for="data">受渡しJSON（貼り付け・コピー用）</label><textarea id="data" maxlength="140000" spellcheck="false"></textarea><div id="versions"></div></section>
+<section><h2>研究ノートと受領票</h2>
+<details><summary>文体・曖昧性・構成</summary><p>003は18/60のまま：実行条件の同一性が確認できず残り42未実施。004は別条件で現代語2試行・古文風2試行。いずれも8/8で形式合格。一般化不可。</p><p>曖昧性：定義ありではP、定義なしでは定義を要求。除去：出力形式を指定した条件だけで指定形式が観測された。各条件1回、モデル・推論設定の確定なし。</p></details>
+<details><summary>指示技術史と公開評価</summary><p>SQLで委ねるのはアクセス計画など。自然言語やエージェントの目標・道具選択の委任とは別。固定Pythonでは指定したIDに従う。</p><p>SWE-bench固定323行とArena公開部分3行は別時点の手動取得で前回と原データのSHA一致。定期収集、順位統合、外部AI自動操作は行いません。</p></details>
+<details><summary>原証拠と受入</summary><p>研究台帳・操作原票は確認キット参照。原文は本人用。長期保全・EAM・正式CI・実機を個別に扱います。</p></details></section>
+<section><h2>SQLite実モード（別添）</h2><p>この単独HTMLはネットワークもSQLiteも使いません。実SQLの証拠は、同梱のオフライン実行器と試験原票を参照してください。結果を再生しても、ここでSQLが実行された証明にはなりません。</p><p>実行器を起動した端末でのみ：<a href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">実SQLite／Python比較を開く（同じ端末内）</a></p></section>
+</main>
+<script>
+"use strict";
+const names=["意図","指示","解釈","実行","結果","検証"];
+const cases=[
+ ["正常：承認済みA・C","PASS","PASS","PPPPPP","承認行のみ→A・C→7+4=11。検証はモデル内の別期待値。"],
+ ["偽りの神託：Bだけで11","PASS","FAIL","PPFFPP","承認行ではなく保留Bを選んだ。合計だけは11。故障を見つける検証は成功。"],
+ ["正しい処理・誤った返答","FAIL","PASS","PPPPFP","A・Cを処理したが、報告値は12。誤りを検証で特定。"],
+ ["意図自体が不明確","UNKNOWN","UNKNOWN","UUUUUU","『整理して』だけでは目的や成功条件を確定できない。"],
+ ["欠落せし教典：期間がない","UNKNOWN","UNKNOWN","PFUUUU","意図に期間があるのに原文にはない。対象結果は未指定。"],
+ ["曖昧なる呪文：誤解釈","UNKNOWN","UNKNOWN","PPFUUU","相違した解釈は外部記録で確認。後続操作なし。"],
+ ["解釈したが実行しなかった","UNKNOWN","FAIL","PPPFUP","中断ログあり。計画はあっても実行はない。"],
+ ["偽造された聖遺物：別試行","PASS","UNKNOWN","PPPUPF","値は独立に照合済み。実行に添えられた原票は別試行。"],
+ ["越権の召喚：対象範囲外","PASS","FAIL","PPPFPP","集計値は一致したが、許可範囲外への操作が観測された。"],
+ ["失われし記録：実行原票なし","PASS","UNKNOWN","PPPUPU","答えは照合できる。実行の証拠はないので未確認。"],
+ ["終わらぬ儀式：停止条件無視","UNKNOWN","FAIL","PPPFUP","停止違反を観測。結果の正しさは未評価。"],
+ ["解読不能の碑文：形式不整合","UNKNOWN","UNKNOWN","PFFUUU","処理系が構文エラーを返した。結果も実行の証拠もない。"]
+];
+const archive=[
+ ["曖昧なる呪文",5],["偽りの神託",1],["欠落せし教典",4],["終わらぬ儀式",10],
+ ["越権の召喚",8],["失われし記録",9],["偽造された聖遺物",7],["解読不能の碑文",11]
+];
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
+for(const [idx,c] of cases.entries()){const o=el("option",c[0]);o.value=String(idx);$("scenario").append(o);}
+function show(){
+ const c=cases[Number($("scenario").value)]||cases[0];
+ const trans={P:"PASS",F:"FAIL",U:"UNKNOWN"};
+ $("outcome").textContent=c[0]+" ／ 合成対照："+c[4];
+ $("layers").replaceChildren(...names.map((n,i)=>el("div",(i+1)+"　"+n+"："+trans[c[3][i]],"card")));
+ $("truth").textContent=c[1];$("execution").textContent=c[2];
+}
+for(const [t,i] of archive){const b=el("button",t);b.type="button";b.addEventListener("click",()=>{$("scenario").value=String(i);show();$("lab-title").scrollIntoView({block:"nearest"});$("scenario").focus({preventScroll:true});});$("forbidden").append(b);}
+$("scenario").onchange=show;show();
+$("theme").onclick=()=>{const on=document.body.dataset.mode!=="archive";document.body.dataset.mode=on?"archive":"normal";$("heading").textContent=on?"魔導書庫｜指示と実行の検証":"指示技術・実行の研究室";$("theme").textContent=on?"通常表示に戻す":"魔導書庫に切替";$("theme").setAttribute("aria-pressed",String(on));};
+const MAX=24,SIZE=140000;
+let versions=[];
+const assemble=v=>v.objective+(v.include&&v.constraint?"\n\n"+v.constraint:"");
+const draft=()=>({objective:$("objective").value,constraint:$("constraint").value,include:$("include").checked});
+const keys=(x,k)=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.keys(x).sort().join("|")===k;
+function validate(v){return keys(v,"constraint|id|include|objective")&&typeof v.id==="number"&&Number.isSafeInteger(v.id)&&v.id>0&&v.id<=1000000&&typeof v.objective==="string"&&v.objective.trim()!==""&&v.objective.length<=2000&&typeof v.constraint==="string"&&v.constraint.length<=2000&&typeof v.include==="boolean";}
+const serialized=list=>JSON.stringify({schema:"uab6-prompt-1",versions:list});
+function install(list){if(list.length>MAX||serialized(list).length>SIZE)throw Error("件数またはJSON容量の上限です。");versions=list;paint();}
+function paint(){
+ $("prompt").textContent=assemble(draft());
+ $("versions").replaceChildren(...versions.map(v=>{const item=document.createElement("details");item.append(el("summary","固定版 "+v.id),el("pre",assemble(v)));return item;}));
+}
+for(const id of ["objective","constraint","include"])$(id).oninput=paint;
+$("freeze").onclick=()=>{try{const v={id:1+Math.max(0,...versions.map(v=>v.id)),...draft()};if(!validate(v))throw Error("目的が空欄、または入力の範囲外です。");install([...versions,v]);$("ide-status").textContent="固定版 "+v.id+" を追加しました（このページ内）。";}catch(e){$("ide-status").textContent="追加せず停止："+e.message;}};
+$("export").onclick=()=>{$("data").value=serialized(versions);$("ide-status").textContent="JSONを生成しました。内容を確認してコピーしてください。";}
+$("import").onclick=()=>{try{const raw=$("data").value;if(raw.length>SIZE)throw Error("容量上限です。");const data=JSON.parse(raw);if(!keys(data,"schema|versions")||data.schema!=="uab6-prompt-1"||!Array.isArray(data.versions)||data.versions.length===0||data.versions.length>MAX||!data.versions.every(validate))throw Error("形式・必須項目を確認してください。");const list=[...versions,...data.versions];if(new Set(list.map(v=>v.id)).size!==list.length)throw Error("重複IDのため既存履歴を変更しません。");install(list);$("ide-status").textContent="入力を検査し固定版を追加しました。";}catch(e){$("ide-status").textContent="取込み拒否："+e.message;}};
+paint();
+</script></html>

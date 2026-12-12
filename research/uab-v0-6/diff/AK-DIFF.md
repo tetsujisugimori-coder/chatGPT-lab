@@ -1,0 +1,9 @@
+# AK 公開評価の差分確認器
+`python benchmark_diff.py BEFORE.json AFTER.json` (Python 3.12, dependencies none). Exit 0 = compared incl. no changes; 1 = INCOMPARABLE / UNKNOWN / HOLD; 2 = invalid/unreadable. No network or scheduling; JSON source bytes preserved separately from this receipt. Neither input nor output is a benchmark run, ranking, or evidence preservation attestation.
+
+- Format `uab.benchmark-snapshot/1`: see the JSON schema; executable validation also enforces duplicate-key and duplicate-row rejection, fixed revision declaration, numeric limits and timestamp semantics.
+- Frame must agree exactly in source, benchmark name/version, dataset, scope, metric, unit, direction, protocol and evidence kind. Use execution identifiers specific to model version + setup. No name alias inference.
+- The caller attests authoritative fullness for **the named scope**; "I downloaded all requested pages" does not mean authoritative full. Declare PARTIAL unless source and original records justify AUTHORITATIVE_FULL. REMOVED/ADDED refer to row presence in the scope, never to actual model availability. Tool does not authenticate publisher, attest coverage, verify license, or validate remote revision.
+- Missing rows in partial coverage are NOT_OBSERVED or NEWLY_OBSERVED. Missing metric is null, never 0. Numeric changes are serialized as decimal strings to avoid precision loss.
+- A later revision may document a correction or reevaluation; this tool does not infer cause. Conflicting rows at a fixed revision are HOLD, including if separately sampled subsets differ: reconcile sampling before claiming drift.
+- Capture source raw bytes, normalization logs and interpretation separately. This tool receipts **the exact snapshot inputs**, not a raw upstream JSON unless the input itself is that JSON. Synthetic visibility is explicit. No unlicensed raw material or actual proprietary records shipped.
