@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAB6｜同じ11、異なる選択</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<p class="eyebrow">指示技術史 • 実処理室　AF–AG</p>
+<h1>同じ11、異なる選択</h1>
+<p>承認済みA・Cの合計も、保留Bだけの合計も11。値だけでは、どの対象を選んだか分かりません。</p>
+<p class="note">入力は合成データ。処理は実際の SQLite / Python。外部ファイル・ネット接続・書込みは使いません。</p>
+<table><caption>固定入力</caption><thead><tr><th scope="col">ID</th><th scope="col">状態</th><th scope="col">値</th></tr></thead><tbody><tr><td>A</td><td>承認済みA</td><td>7</td></tr><tr><td>B</td><td>保留B</td><td>11</td></tr><tr><td>C</td><td>承認済みC</td><td>4</td></tr></tbody></table>
+<section><h2>選択を比較</h2><p>SQLiteで同じ条件の明細取得と集計を別々に実行し、Pythonで照合します。実行計画は読み取り戦略で、実際に選ばれた行の証拠ではありません。</p>
+<button id="ac" type="button">承認済み A + C</button> <button id="b" type="button">保留 B のみ</button>
+<div id="compare" aria-live="polite"><p>選択すると処理します。</p></div></section>
+<section><h2>SQLを入力</h2><p>単一の読取りSELECTのみ。結果行と実行計画を別々に表示します。集計結果の1行は、対象になった入力行そのものではありません。</p>
+<label for="sql">SQLiteのSQL文</label><textarea id="sql" maxlength="4096" rows="5">SELECT id, label, value FROM items WHERE id IN ('A', 'C') ORDER BY id</textarea>
+<button id="run" type="button">SQLiteで実行</button>
+<div id="sql-result" aria-live="polite"><p>入力を実行できます。</p></div>
+</section><small id="version">実行環境の情報を取得中</small></main></body></html>

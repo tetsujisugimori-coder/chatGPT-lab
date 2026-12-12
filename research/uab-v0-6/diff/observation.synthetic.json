@@ -1,0 +1,23 @@
+{
+  "schema": "uab.observation/1",
+  "trial_id": "SYN-1",
+  "case_id": "status-preview",
+  "execution_profile_ref": "OFFLINE-SYNTHETIC",
+  "capture_mode": "MANUAL",
+  "evidence_kind": "SYNTHETIC",
+  "status": "PASS",
+  "evidence": {
+    "reference": "AL-SYNTHETIC.txt",
+    "sha256": "64a19f83b0168b3e08ade93edb88383fb7c2972d682328e31cdea5ea4665dca6",
+    "visibility": "SYNTHETIC_PUBLIC"
+  },
+  "segments": [
+    {
+      "category": "UX",
+      "at_ms": null,
+      "duration_ms": null,
+      "fact": "「確定未確認」と表示。",
+      "interpretation": "保存先で復元できるかは判断できない。"
+    }
+  ]
+}

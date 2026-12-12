@@ -1,0 +1,241 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "trial_id",
+    "case_id",
+    "execution_profile_ref",
+    "capture_mode",
+    "evidence_kind",
+    "status",
+    "evidence",
+    "segments"
+  ],
+  "properties": {
+    "schema": {
+      "const": "uab.observation/1"
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "execution_profile_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "capture_mode": {
+      "enum": [
+        "AUTOMATED",
+        "MANUAL"
+      ]
+    },
+    "evidence_kind": {
+      "enum": [
+        "OBSERVED_RUNTIME",
+        "SYNTHETIC",
+        "NONE"
+      ]
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "PARTIAL",
+        "HOLD",
+        "BLOCKED",
+        "UNKNOWN",
+        "NOT_TESTED"
+      ]
+    },
+    "evidence": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reference",
+            "sha256",
+            "visibility"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "visibility": {
+              "enum": [
+                "OWNER_ONLY",
+                "REDACTED_PUBLIC",
+                "SYNTHETIC_PUBLIC"
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "at_ms",
+          "duration_ms",
+          "fact",
+          "interpretation"
+        ],
+        "properties": {
+          "category": {
+            "enum": [
+              "SPEECH_RECOGNITION",
+              "INTERPRETATION",
+              "CONFIRMATION",
+              "DEVICE_ACTION",
+              "RESPONSE",
+              "UX",
+              "ERROR",
+              "OTHER"
+            ]
+          },
+          "at_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "fact": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "interpretation": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2048
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "evidence_kind": {
+            "const": "NONE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "enum": [
+              "HOLD",
+              "BLOCKED",
+              "UNKNOWN",
+              "NOT_TESTED"
+            ]
+          },
+          "segments": {
+            "maxItems": 0
+          },
+          "evidence": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_kind": {
+            "const": "OBSERVED_RUNTIME"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "visibility": {
+                "enum": [
+                  "OWNER_ONLY",
+                  "REDACTED_PUBLIC"
+                ]
+              }
+            }
+          },
+          "segments": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence_kind": {
+            "const": "SYNTHETIC"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "visibility": {
+                "const": "SYNTHETIC_PUBLIC"
+              }
+            }
+          },
+          "segments": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}
