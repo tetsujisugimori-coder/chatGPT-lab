@@ -3,7 +3,6 @@
     "source": "Arena",
     "url": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&offset=0&length=3",
     "version": "text/latest (mutable)",
-    "utc": "2026-12-12T03:38:19+00:00",
     "mode": "INDEPENDENT_TIME_MANUAL_REACQUISITION",
     "scope": "dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&offset=0&length=3",
     "raw_bytes": 2012,
@@ -12,15 +11,15 @@
     "rows": 3,
     "warning_count": 0,
     "prior_utc": "2026-12-12T03:38:19+00:00",
-    "utc_observed_window": "2026-12-12T04:07Z",
     "exact_hash_match": true,
-    "raw_distribution": "SOURCE_REFERENCE_ONLY"
+    "raw_distribution": "SOURCE_REFERENCE_ONLY",
+    "local_capture_file_written_at_utc": "2026-12-12T04:07:33+00:00",
+    "publisher_timestamp_not_inferred": true
   },
   {
     "source": "SWE",
     "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
     "version": "193160a463a435d05cf44a1fa9dc5eac832113c3",
-    "utc": "2026-12-12T03:38:19+00:00",
     "mode": "INDEPENDENT_TIME_MANUAL_REACQUISITION",
     "scope": "193160a463a435d05cf44a1fa9dc5eac832113c3",
     "raw_bytes": 4091442,
@@ -29,8 +28,9 @@
     "rows": 323,
     "warning_count": 0,
     "prior_utc": "2026-12-12T03:38:19+00:00",
-    "utc_observed_window": "2026-12-12T04:07Z",
     "exact_hash_match": true,
-    "raw_distribution": "SOURCE_REFERENCE_ONLY"
+    "raw_distribution": "SOURCE_REFERENCE_ONLY",
+    "local_capture_file_written_at_utc": "2026-12-12T04:07:35+00:00",
+    "publisher_timestamp_not_inferred": true
   }
 ]
