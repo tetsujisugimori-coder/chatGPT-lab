@@ -246,7 +246,7 @@ const tabs={
  opcodes:['機械語・アセンブリ','教材用VM','4ビット命令の教材専用ISA。Altair / Intel 8080のエミュレーションではありません。',f=>f.map((x,i)=>(x?'10':'01')+i.toString(2).padStart(2,'0')+'   '+(x?'ADD':'SKIP')+' '+i).concat('1111   HALT').join('\n'),f=>{let a=0;for(const [i,b] of f.entries()){let op=(b?8:4)|i;if((op>>2)===2)a+=values[op&3];}return a;}],
  basic:['BASIC風の高級言語','合成モデル','例示構文です。Dartmouth BASICや他の実処理系は起動しません。',f=>['10 LET S = 0',...f.map((x,i)=>((i+2)*10)+' IF '+Number(x)+' = 1 THEN LET S = S + '+values[i]),'50 PRINT S'].join('\n'),sum],
  cli:['コマンドライン','合成モデル','引数を取る架空のコマンドを表示します。OSのシェルは実行しません。',f=>'sum-ledger --only confirmed\n# '+f.map((x,i)=>Number(x)+':'+values[i]).join(' '),sum],
- sql:['SQL','合成モデル','必要な結果を指定するクエリ。SQLiteなどの実際のSQL処理系は起動せず、教材データのみに相当する計算を行います。',f=>"SELECT SUM(value) FROM ledger WHERE state = 'confirmed';\n-- state: "+f.map(x=>x?'confirmed':'pending').join(', '),sum],
+ sql:['SQL','合成モデル','必要な結果を指定するクエリ。SQLiteなどの実際のSQL処理系は起動せず、教材データのみに相当する計算を行います。',f=>"SELECT COALESCE(SUM(value), 0) FROM ledger WHERE state = 'confirmed';\n-- state: "+f.map(x=>x?'confirmed':'pending').join(', '),sum],
  gui:['GUI','実ブラウザーの操作','上のボタンが実際のGUIです。ブラウザー上のJavaScriptで選択と集計が連動します。',f=>f.map((x,i)=>(x?'☑':'☐')+' '+values[i]).join('\n'),sum],
  dialog:['規則による自然言語対話','合成モデル','ELIZAの原コードは実行しません。固定規則の文言と、集計コードを分けた例です。',f=>'利用者: 確定はどれですか？\n規則: 「確定」を含めば確定行の表示へ。',f=>f.flatMap((x,i)=>x?[values[i]]:[]).join('、')||'該当なし'],
  prompt:['生成AIへの指示','静的説明・送信なし','プロンプトと外部の採点基準を比べる展示。生成AIの応答は実測しません。',f=>'確定した項目だけを合計し、数値で答えてください。\n'+f.map((x,i)=>values[i]+' '+(x?'確定':'未確定')).join('\n'),f=>'モデル未実行。検算値 '+sum(f)],
