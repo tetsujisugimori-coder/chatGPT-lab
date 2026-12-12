@@ -1,0 +1,49 @@
+Author: u8_ui / Dot Cloud / Windows・iPhone Safari実機未実施
+2026-12-12T09:22:02Z
+v24.24.0
+PASS #0 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #1 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #2 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #3 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #4 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #5 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #6 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #7 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS #8 blind answer only
+PASS provisional gate
+PASS 7 separate axes
+PASS personal decision drift
+PASS reject missing reply
+PASS pair captured
+PASS mixed condition warning
+PASS same-length text diff
+PASS clear in-memory only
+PASS 13 source-attributed embedded metric rows
+PASS limit filter to matching benchmark
+PASS valid empty benchmark
+PASS no network runtime
+46/46 Node VM DOM-stub logic; not a real browser/device trial.

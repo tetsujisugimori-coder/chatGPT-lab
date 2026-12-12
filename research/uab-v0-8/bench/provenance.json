@@ -1,0 +1,40 @@
+[
+  {
+    "status": "OK",
+    "sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+    "bytes": 4091442,
+    "retrieved": "2026-12-12T09:20:24Z",
+    "previous_sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+    "byte_comparison": "IDENTICAL",
+    "counts": {
+      "Multilingual": 13,
+      "Test": 24,
+      "Verified": 180,
+      "Lite": 84,
+      "Multimodal": 22
+    },
+    "source": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
+    "publication": "2026-09-01T02:53:40Z (source commit time; individual submission dates retained)",
+    "attribution": "SWE-bench",
+    "licence": "https://github.com/SWE-bench/swe-bench.github.io/blob/193160a463a435d05cf44a1fa9dc5eac832113c3/LICENSE",
+    "acquired_via": "GitHub Git at pinned commit; bytes cmp identical to a separate HTTP GET via the same host",
+    "rights": "CC BY-NC 4.0"
+  },
+  {
+    "status": "OK",
+    "sha256": "cf7f7d2e20e77ce3d711fb022afde036e934f8624d333dfeb8ccfcf5baa20e3e",
+    "bytes": 2012,
+    "retrieved": "2026-12-12T09:19:19Z",
+    "previous_sha256": "cf7f7d2e20e77ce3d711fb022afde036e934f8624d333dfeb8ccfcf5baa20e3e",
+    "byte_comparison": "IDENTICAL",
+    "counts": {
+      "text/latest/offset=0,length=3": 3
+    },
+    "source": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai/leaderboard-dataset&config=text&split=latest&offset=0&length=3",
+    "publication": "2026-11-22 (dataset publication date field)",
+    "attribution": "Arena / lmarena-ai",
+    "licence": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "acquired_via": "HTTP 200 direct unauthenticated, only three rows",
+    "rights": "CC BY 4.0"
+  }
+]

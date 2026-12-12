@@ -1,0 +1,22 @@
+2026-12-12T09:21:49Z
+Python 3.12.16
+git version 2.56.1
+test_arena_partial (__main__.Tests.test_arena_partial) ... ok
+test_arena_range_and_identity (__main__.Tests.test_arena_range_and_identity) ... ok
+test_arena_sample (__main__.Tests.test_arena_sample) ... ok
+test_conflicting_duplicate (__main__.Tests.test_conflicting_duplicate) ... ok
+test_conflicting_history_fails (__main__.Tests.test_conflicting_history_fails) ... ok
+test_delta (__main__.Tests.test_delta) ... ok
+test_distinct_variants (__main__.Tests.test_distinct_variants) ... ok
+test_exact_duplicates (__main__.Tests.test_exact_duplicates) ... ok
+test_fail_history_unchanged (__main__.Tests.test_fail_history_unchanged) ... ok
+test_missing_check_not_fail (__main__.Tests.test_missing_check_not_fail) ... ok
+test_missing_variant (__main__.Tests.test_missing_variant) ... ok
+test_network_redirect (__main__.Tests.test_network_redirect) ... ok
+test_replay_history (__main__.Tests.test_replay_history) ... ok
+test_types (__main__.Tests.test_types) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.044s
+
+OK

@@ -1,0 +1,65 @@
+[
+  {
+    "repo": "tetsujisugimori-coder/git-preservation-gate",
+    "issue": 32,
+    "id": 7649057130,
+    "url": "https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130",
+    "content": "UAB第8次の新規差分です。原典／データセットを取得する入口と、実SQLiteの試行証拠の入口を分離。証拠ファイルが完備していても、試行ID・入力固定版・命令との対応が違えば受け入れません。2経路は同じDot Cloud／権限であり、基盤・権限の独立性や真正性の署名までは未成立です。照合可能性と正式長期保全・EAMを別判定にします。合成対照のみ、本人の原文・原証拠は非掲載。共通論点として受付記録をお願いします。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/execution-trust-lab",
+    "issue": 8,
+    "id": 7649060028,
+    "url": "https://github.com/tetsujisugimori-coder/execution-trust-lab/issues/8#issuecomment-7649060028",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。実SQLiteで同じ11でもA/CとBを分離。正答軸がPASSでも、実行と証拠対応のFAILは消えません。原入力と実行証拠を別入口から照合。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/storage-reliability-lab",
+    "issue": 1,
+    "id": 7649059476,
+    "url": "https://github.com/tetsujisugimori-coder/storage-reliability-lab/issues/1#issuecomment-7649059476",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。正しいハッシュと現在の試行を指すことを分離。古いが整合した証拠や別試行からの証拠は、真正性や最新性の主張にそのまま使えません。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/Codex-Orchestration-Lab",
+    "issue": 24,
+    "id": 7649060392,
+    "url": "https://github.com/tetsujisugimori-coder/Codex-Orchestration-Lab/issues/24#issuecomment-7649060392",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。入力発行側と実行側の成果物を分け、独立担当が両方を再取得して照合。別担当と別権限・基盤は区別し、今回は独立性PARTIALまで。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/github-actions-reliability-lab",
+    "issue": 18,
+    "id": 7649059679,
+    "url": "https://github.com/tetsujisugimori-coder/github-actions-reliability-lab/issues/18#issuecomment-7649059679",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。別run・別attemptの原証拠は、全バイト一致でも今回の実行と対応しない場合があります。試行ID・固定入力・命令・返り値を結合する実測付き試作。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/intelligence-ui-museum",
+    "issue": 126,
+    "id": 7649060218,
+    "url": "https://github.com/tetsujisugimori-coder/intelligence-ui-museum/issues/126#issuecomment-7649060218",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。異端審問室では証拠を見る前に仮判定し、原典・実行・来歴を順に開示して最終判定との差を見せます。UNKNOWN/N/A/FAILを同じ点に換算しません。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  },
+  {
+    "repo": "tetsujisugimori-coder/visual-presentation-lab",
+    "issue": 6,
+    "id": 7649059852,
+    "url": "https://github.com/tetsujisugimori-coder/visual-presentation-lab/issues/6#issuecomment-7649059852",
+    "content": "UAB 第8次の差分共有（隔離実測・教材展示）。六つの神託を残したまま新版は証拠の失敗対照を段階開示する展示。演出と技術用語を併記し、同じ11でも異なる実行結果を同じ画面で比較。\n\n横断受付：https://github.com/tetsujisugimori-coder/git-preservation-gate/issues/32#issuecomment-7649057130。本人向け原文は非掲載。",
+    "readback": true,
+    "receipt": "UNKNOWN"
+  }
+]

@@ -1,0 +1,13 @@
+2026-12-12T09:22:26.975751+00:00 Linux-6.18.64-x86_64-with-glibc2.41 3.12.16 3.53.1
+test_all_axis_profiles (__main__.T.test_all_axis_profiles) ... ok
+test_hash_not_completeness (__main__.T.test_hash_not_completeness) ... ok
+test_no_replay_default (__main__.T.test_no_replay_default) ... ok
+test_real_sqlite_single_query_return_shape (__main__.T.test_real_sqlite_single_query_return_shape) ... ok
+test_route_default (__main__.T.test_route_default) ... ok
+test_stale_matches_numeric_answer_and_trial_but_not_version (__main__.T.test_stale_matches_numeric_answer_and_trial_but_not_version) ... ok
+test_subprocess_user_entry (__main__.T.test_subprocess_user_entry) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.119s
+
+OK
