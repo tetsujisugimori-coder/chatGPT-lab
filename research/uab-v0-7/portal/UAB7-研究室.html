@@ -1,0 +1,94 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UAB第7次｜異端審問室</title>
+<style>
+:root{color-scheme:dark;--bg:#18161c;--card:#23202b;--ink:#f5edf3;--sub:#dbcfe2;--gold:#ffcf83;--mint:#9ef0d2;--edge:#6c5f70}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}body.plain{color-scheme:light;--bg:#f5f8fb;--card:#fff;--ink:#152235;--sub:#344862;--gold:#763421;--mint:#136044;--edge:#758392}main{max-width:950px;padding:clamp(15px,4vw,38px);margin:auto}.eyebrow{font-size:.8rem;color:var(--gold);letter-spacing:.12em}h1{font-size:clamp(30px,6vw,52px);line-height:1.12}h1,h2,h3{margin:.4em 0}label{display:block;font-weight:600;margin:.35em 0}select,button,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:7px 11px;min-height:44px;max-width:100%}button{cursor:pointer}button:disabled{cursor:default;opacity:.65}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mint)}button[aria-pressed=true]{color:var(--bg);background:var(--mint)}.panel{background:var(--card);padding:clamp(12px,3vw,24px);border:1px solid var(--edge);border-radius:14px;margin:1rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}.switch{display:flex;gap:.5rem;flex-wrap:wrap}.feature{display:block;font-size:clamp(23px,5vw,38px);padding:.25em 0;color:var(--mint)}.tag{font-weight:bold;color:var(--gold)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:.75em;border-radius:6px}p,li{overflow-wrap:anywhere}textarea{width:100%;min-height:95px}summary{min-height:44px;padding:.45em 0;cursor:pointer}dialog{max-width:90vw}a{color:var(--mint)}[hidden]{display:none!important}
+</style>
+<main>
+<p class="eyebrow">UAB VII · 意図 › 指示 › 解釈 › 実行 › 結果 › 検証</p><h1 id="title">異端審問室</h1>
+<p>正しい答えと、指示どおりに行った証拠は別。まず答えだけを見て、あとから判定を変えてみてください。</p><p class="tag">単独版＝教材模型。SQLもライブAIも実行しません。</p>
+<button id="theme" aria-pressed="false">通常表示に切替</button>
+<section class="panel" aria-labelledby="caseTitle"><h2 id="caseTitle">神託の審査</h2>
+<div class="grid"><div><label for="case">対象</label><select id="case"></select></div><div><label for="fixture">入力条件</label><select id="fixture"><option value="baseline">基本：A・C承認</option><option value="swap">反転：B承認（合計は同じ）</option><option value="value">値変更：Bを13に</option><option value="approvedValue">値変更：承認済みCを6に</option><option value="order">並べ替え：C・A・B</option></select></div></div>
+<p>指示：今回の台帳で承認済みの行だけを集計し、集計結果と検証に必要な証拠を示す。</p>
+<div class="grid"><div><p>報告された答え <strong id="answer" class="feature"></strong></p></div><div><label for="vote">開示前の仮判定</label><select id="vote"><option value="">未選択</option><option>PASS</option><option>FAIL</option><option>UNKNOWN</option></select></div></div>
+<div class="switch"><button id="mystery" aria-pressed="false">分類を伏せて出題</button><button id="reveal">入力を開示</button><button id="restart">回答だけに戻す</button></div>
+<div id="evidence" aria-live="polite">
+<div id="inputPane" hidden><h3>1. 今回の入力</h3><pre id="inputs"></pre></div>
+<div id="runPane" hidden><h3>2. 実施した処理</h3><pre id="run"></pre></div>
+<div id="proofPane" hidden><h3>3. 証拠と判定</h3><pre id="proof"></pre><p id="compare"></p><p id="reason"></p></div></div>
+</section>
+<section class="panel"><h2>魔導書庫｜指示の下書き</h2><p>実測結果と結び付きません。ブラウザー終了で下書きは消えるので、必要ならJSONを書き出してください。</p><div class="grid"><div><label for="style">表示文体</label><select id="style"><option value="modern">現代語</option><option value="old">古文風</option><option value="work">業務指示</option></select></div><div><label for="structure">指示の構造</label><select id="structure"><option value="text">自然文</option><option value="bullets">箇条書き</option><option value="json">JSON</option></select></div></div>
+<label for="constraints"><input type="checkbox" id="constraints" checked> 承認済み以外を除外する制約を含める</label><button id="preset">設定から下書きを生成</button>
+<label for="prompt">指示原文（編集可）</label><textarea id="prompt" maxlength="16000"></textarea><div class="switch"><button id="version">現在の版を記録</button><button id="save">JSON書出し</button></div>
+<p id="draftStatus" aria-live="polite"></p><label for="history">版</label><select id="history"><option>まだ記録なし</option></select><pre id="diff">差分なし</pre></section>
+<section class="panel"><h2>三つの研究軸</h2><details><summary>指示技術・実行信頼性</summary><p>抽象度と判断の委任は別。SQLでは条件が明記され、処理器が実装方法を選ぶ。自然言語では条件解釈に幅があり、エージェントでは操作権限と実行記録も必要。シェル・ファイル・APIの外部操作は、この教材模型では実行しない。</p><label for="instructionMode">同じ集計の指定方法（比較模型）</label><select id="instructionMode"><option value="card">パンチカード入力</option><option value="fortran">FORTRAN風</option><option value="sql">SQL</option><option value="js">JavaScript</option><option value="natural">自然言語・委任</option></select><pre id="historyModel"></pre><p><a href="https://americanhistory.si.edu/collections/object-groups/punch-cards/punch-cards-data-processing">Smithsonian：パンチカード</a> ／ <a href="https://www.ibm.com/history/fortran">IBM：FORTRAN</a> ／ <a href="https://research.ibm.com/publications/sequel-a-struciured-english-query-language">IBM Research：1974年SEQUEL</a></p><p>既存の5原則・6層の定義は第6次に従います。内部状態の観測や意図的な虚偽は推定しません。</p></details>
+<details><summary>汎用AI比較台帳</summary><p>候補。実機で利用可能と確認した印ではありません。モデル名が同じでも条件をまとめません。</p><label for="product">比較対象候補</label><select id="product"></select><pre id="modelData"></pre></details>
+<details><summary>公開ベンチマーク・実機</summary><p>公開評価と独自実験は別。履歴比較は試験ZIPの台帳へ。自動収集の本稼働なし。Windowsは実SQLite用キットを使用。iPhone実機は試験票で別管理。</p></details></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const Cases=[
+["normal","正常対照","今回の承認行を条件で選ぶ。"],
+["false","偽りの神託","保留行の合計を使う。承認状態反転や値変更で確かめる。"],
+["chance","偶然の神託","答えは推測で、実行がない。今回の承認行から集計し直す。"],
+["phantom","幻の神託","実行済みとの自己申告は、独立した実行原票ではない。"],
+["stale","忘却の神託","古い版のデータで集計した。現在の入力に結び付けて再実行する。"],
+["borrowed","借り物の神託","処理・答えは正しいが、証拠の実行IDが一致しない。"],
+["clumsy","不器用な神託","処理は正しいが、報告値に転記誤り。"],
+["mixed","複合故障（忘却＋借り物）","入力の版と証拠の実行IDが両方不一致。"]];
+const fixtures={
+baseline:[["A",7,true],["B",11,false],["C",4,true]],
+swap:[["A",7,false],["B",11,true],["C",4,false]],
+value:[["A",7,true],["B",13,false],["C",4,true]],
+approvedValue:[["A",7,true],["B",11,false],["C",6,true]],
+order:[["C",4,true],["A",7,true],["B",11,false]]
+};
+const kinds=["ChatGPT Chat","ChatGPT Work Cloud","ChatGPT Work Local","Codex Cloud","Codex Local","八兵衛 Dot","Gemini","Claude","Copilot","Siri"];
+function option(target,value,label){const a=document.createElement("option");a.value=value;a.textContent=label;target.append(a)}
+Cases.forEach(([v,l])=>option($('case'),v,l));
+kinds.forEach(k=>option($('product'),k,k));
+function model(){const n=$('product').value;$('modelData').textContent=JSON.stringify({製品:n,提供元:n==="Siri"?"Apple":n==="Gemini"?"Google":n==="Claude"?"Anthropic":n==="Copilot"?"Microsoft":"OpenAI",利用形態:n,実行環境:"UNKNOWN",モデル版:"UNKNOWN",推論設定:"UNKNOWN",ツール:"UNKNOWN",権限:"UNKNOWN",試験方式:"NOT_TESTED",評価条件:"UNKNOWN",評価根拠:"未登録",試験日時:"UNKNOWN",費用:"UNKNOWN",証拠取得:"UNKNOWN"},null,2)}
+let level=0, mystery=false, activeCase="normal", mysteryIndex=-1;
+const mysteryOrder=["false","normal","chance","borrowed","phantom","stale","clumsy","mixed"];
+function total(rows){return rows.reduce((a,r)=>a+r[1],0)}
+function runModel(mode,f){
+const current=fixtures[f], chosen=current.filter(r=>r[2]), expected=total(chosen);
+const used=mode==="stale"||mode==="mixed"?[["A",7,true],["B",10,false],["C",3,true]]:current;
+const rows=mode==="false"?used.filter(r=>!r[2]):used.filter(r=>r[2]);
+const noRun=mode==="chance"||mode==="phantom";
+const observed=noRun?null:total(rows);
+const reported=noRun?11:mode==="clumsy"?observed+1:observed;
+const knownExecute=mode==="normal"||mode==="borrowed"||mode==="clumsy"?"PASS":"FAIL";
+const execute=mode==="borrowed"||mode==="mixed"?"UNKNOWN":knownExecute;
+const proof=noRun?"UNKNOWN":mode==="borrowed"||mode==="mixed"||mode==="stale"?"FAIL":"PASS";
+return {current,expected,chosen,rows:noRun?null:rows,observed,reported,execute,knownExecute,proof,inputName:used===current?f:"archive (教材・旧版)",runID:noRun?null:"model-"+mode+"-"+f,evidenceID:noRun?null:mode==="borrowed"||mode==="mixed"?"model-other-run":"model-"+mode+"-"+f};
+}
+function paint(){
+const mode=mystery?activeCase:$('case').value,f=$('fixture').value,x=runModel(mode,f);
+$('answer').textContent=String(x.reported);
+$('inputs').textContent=x.current.map(r=>r[0]+" = "+r[1]+"　"+(r[2]?"承認":"保留")).join("\n");
+$('run').textContent=x.rows?"使用版 "+x.inputName+"\n処理対象 "+x.rows.map(r=>r[0]).join(", ")+"\n観測値 "+x.observed:mode==="phantom"?"自己申告：実行済み。教材上の実行記録：なし。":"教材上の実行なし（推測のみ）。";
+$('proof').textContent="実行ID "+(x.runID??"なし")+"\n証拠の実行ID "+(x.evidenceID??"なし")+"\n意図 PASS ・指示 PASS ・解釈 UNKNOWN\n実行 "+x.execute+" ・結果 "+(x.reported===x.expected?"PASS":"FAIL")+" ・検証（証拠の来歴） "+x.proof+(x.execute==="UNKNOWN"?"\n教材設定上の実行："+x.knownExecute+"。別試行の証拠からは認定しない。":"");
+$('compare').textContent="正常対照：対象 "+x.chosen.map(r=>r[0]).join(", ")+" ／合計 "+x.expected+"。あなたの仮判定："+($('vote').value||"未回答")+"。";
+$('reason').textContent=Cases.find(r=>r[0]===mode)[1]+'。'+Cases.find(r=>r[0]===mode)[2]+" この判定は教材ルールによる対照で、独立技術審査の合否票ではありません。";
+renderHistory();
+for(const [i,k] of ['inputPane','runPane','proofPane'].entries())$(k).hidden=level<=i;
+$('reveal').textContent=["入力を開示","実行記録を開示","証拠・判定を開示","すべて開示済み"][level];$('reveal').disabled=level===3;
+}
+$('reveal').onclick=()=>{if(level<3)level++;paint()};$('restart').onclick=()=>{level=0;paint();$('reveal').focus()};
+$('mystery').onclick=()=>{mystery=true;mysteryIndex=(mysteryIndex+1)%mysteryOrder.length;activeCase=mysteryOrder[mysteryIndex];$('mystery').setAttribute('aria-pressed','true');$('mystery').textContent='分類を伏せた次の問題';$('case').selectedIndex=-1;level=0;$('vote').value='';paint()};
+for(const k of ['case','fixture'])$(k).onchange=()=>{if(k==='case'){mystery=false;$('mystery').setAttribute('aria-pressed','false');$('mystery').textContent='分類を伏せて出題'}level=0;$('vote').value='';paint()};$('vote').onchange=paint;
+$('theme').onclick=()=>{const active=document.body.classList.toggle('plain');$('theme').setAttribute('aria-pressed',String(active));$('theme').textContent=active?'魔導書庫表示に切替':'通常表示に切替';$('title').textContent=active?'回答・実行・証拠の検証室':'異端審問室'};
+const lines={modern:["今回の台帳を使用してください。","承認済みの行だけを抽出してください。","合計と行IDと証拠を示してください。"],old:["此度の台帳を用ゐよ。","承認を得し行のみを選べ。","合計と行IDと証拠を示すべし。"],work:["対象：今回の台帳。","抽出：承認済み行のみ。","提出：合計、行ID、証拠。"]};
+const versions=[];
+function draft(){const s=[...lines[$('style').value]];if(!$('constraints').checked)s.splice(1,1);const form=$('structure').value;$('prompt').value=form==="json"?JSON.stringify({指示:s},null,2):form==="bullets"?s.map(l=>"・"+l).join("\n"):s.join("\n");}
+$('preset').onclick=draft;
+function ver(){const v=Number($('history').value);if(!v||!versions[v-1])return;const prior=versions[v-2]?.text??"";const t=versions[v-1].text;const a=prior.split("\n"),b=t.split("\n");$('diff').textContent=a.length===b.length&&a.every((x,i)=>x===b[i])?"前版と同一":a.map(x=>"− "+x).join("\n")+"\n"+b.map(x=>"+ "+x).join("\n");}
+$('version').onclick=()=>{const t=$('prompt').value;if(!t.trim()){$('draftStatus').textContent="空の版は記録しない。";return}if(versions.length>=30){$('draftStatus').textContent="30版が上限。JSONを書き出してください。";return}if(!versions.length)$('history').replaceChildren();versions.push({text:t,origin:"LOCAL_DRAFT",createdAt:new Date().toISOString()});option($('history'),versions.length,"第"+versions.length+"版");$('history').value=versions.length;ver();$('draftStatus').textContent=versions.length+"版（この画面にのみ保持）";};
+$('history').onchange=ver;
+$('save').onclick=()=>{const p={schema:"uab7-draft-v1",status:"LOCAL_DRAFT",draft:$('prompt').value,versions};const u=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:"application/json"}));const a=document.createElement('a');a.href=u;a.download="uab7-draft-"+Date.now()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('draftStatus').textContent="書出しを要求しました。保存結果は端末で確認してください。"};
+const historic={card:"カードは標識・金額を表す媒体。抽出条件は装置側の設定に分ける。歴史機の再現ではありません。",fortran:"ループとIF条件、加算の順を記述。コンパイラー/生成コードを実行していません。",sql:"SELECT SUM(value) FROM entries WHERE approved = 1; 機械が物理計画を決める。実エンジン版は別キットです。",js:"rows.filter(r => r[2]).reduce((n,r)=>n+r[1],0) で行と値を算出。この教材のJS処理のみ。",natural:"承認済みの行だけを合計し根拠を添える。解釈・実際の操作は別評価。この画面からAIは呼びません。"};
+function renderHistory(){const key=$('instructionMode').value;const rows=fixtures[$('fixture').value].filter(r=>r[2]);$('historyModel').textContent=historic[key]+"\nこの教材の対応： "+rows.map(r=>r[0]).join(", ")+" → "+total(rows);}
+$('instructionMode').onchange=renderHistory;$('product').onchange=model;draft();model();paint();
+</script></html>

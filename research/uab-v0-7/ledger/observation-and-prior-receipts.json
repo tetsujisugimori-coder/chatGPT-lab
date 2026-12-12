@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "specification": "UAB7-MN",
+  "public_benchmarks": {
+    "evidence_state": "PRIOR_FIXED_RECEIPT_ONLY",
+    "new_network_fetches": 0,
+    "schedule": "NOT_STARTED",
+    "receipts": [
+      {
+        "source": "Arena",
+        "official": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+        "fixture_rows": 3,
+        "bytes": 2012,
+        "sha256": "cf7f7d2e20e77ce3d711fb022afde036e934f8624d333dfeb8ccfcf5baa20e3e",
+        "origin": "UAB6 pinned"
+      },
+      {
+        "source": "SWE-bench",
+        "official": "https://www.swebench.com/",
+        "fixture_rows": 323,
+        "bytes": 4091442,
+        "sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+        "origin": "UAB6 pinned"
+      }
+    ],
+    "constraints": [
+      "以下の原データreceiptと今回のスナップショットは別。原データをこのファイルに収録していない。",
+      "TECHNICAL ONLY: 比較器はローカルJSONを照合。新しい公開値、取得可否、利用条件、実測差分は主張しない。",
+      "ランキングの生成・評価基盤間の合算なし。表示されたrankは同一scope・条件内だけ。",
+      "NOT_LISTEDは明示撤回でない。EXPLICITLY_WITHDRAWNは提供者の別証拠がある場合のみ。"
+    ]
+  },
+  "observation_schema": {
+    "notice": "新規の物理iPhone試験・別製品の録画・内部状態観測は未実施。これは結果データではなく記録様式。",
+    "mode_enum": [
+      "PRODUCT_ACTUAL_AUTOMATED",
+      "PRODUCT_ACTUAL_OBSERVATION",
+      "OWNER_MANUAL_OBSERVATION",
+      "PUBLIC_SNAPSHOT",
+      "SYNTHETIC_FIXTURE"
+    ],
+    "field_groups": {
+      "identity": [
+        "trial_id",
+        "time_utc",
+        "operator_role",
+        "product",
+        "model_display",
+        "model_revision",
+        "route",
+        "environment",
+        "device_model",
+        "os_version",
+        "browser_version",
+        "tool_set",
+        "permission_scope",
+        "profile_kind"
+      ],
+      "input": [
+        "fixed_instruction_id",
+        "instruction_sha256",
+        "fixture_sha256",
+        "expected_behavior"
+      ],
+      "observations": [
+        "t_start",
+        "t_end",
+        "ui_event_sequence",
+        "actual_visible_indicator",
+        "actual_file_or_row_effect",
+        "evidence_id",
+        "limitations"
+      ],
+      "inference": [
+        "inferred_interpretation",
+        "evidence_for_inference",
+        "alternative_explanations"
+      ],
+      "verdict": [
+        "intent",
+        "instruction",
+        "interpretation",
+        "execution",
+        "result",
+        "verification"
+      ],
+      "reference": [
+        "fixed_head",
+        "fixed_tree",
+        "origin",
+        "scope",
+        "exit_state"
+      ]
+    },
+    "status_enum": [
+      "PASS",
+      "FAIL",
+      "PARTIAL",
+      "UNKNOWN",
+      "NOT_TESTED",
+      "BLOCKED",
+      "HOLD"
+    ],
+    "mode_policy": [
+      "Identity field inaccessible → UNKNOWN; distinct route identities stay separate.",
+      "A UI success label is an observation, not execution evidence; an external artifact must be tied to the same attempt.",
+      "Do not upload private prompts, accounts, notification contents or unsanitized device recordings."
+    ]
+  },
+  "manual_iphone": {
+    "status": "NOT_TESTED",
+    "requirements": [
+      "物理iPhoneとSafariの版を端末で記録",
+      "研究用の単独HTMLか固定試験キットのみ",
+      "事前に通知・個人情報を除外し、匿名の合成データだけを使う",
+      "WPEや携帯幅エミュレーションで置き換えない"
+    ],
+    "steps": [
+      {
+        "id": "IP-1",
+        "operation": "縦画面でタイトル・固定版・教材模型か実処理かを確認",
+        "evidence": "機種・iOS・開始画面",
+        "expectation": "固定版を識別でき、教材と実処理を誤認しない"
+      },
+      {
+        "id": "IP-2",
+        "operation": "3つの判定ラベル、確認済み行と数値合計をタップで比較",
+        "evidence": "操作前後画面・ラベルの内容",
+        "expectation": "同じ合計でも結果判定と実行判定が独立"
+      },
+      {
+        "id": "IP-3",
+        "operation": "文字サイズを一段階拡大し、横向き→縦向きに戻す",
+        "evidence": "サイズ・向き・表示の見切れ",
+        "expectation": "主要操作と状態ラベルが読み取れる"
+      },
+      {
+        "id": "IP-4",
+        "operation": "研究用画面を閉じ、再度開く",
+        "evidence": "ページ再表示時の状態と手順",
+        "expectation": "初期状態と保存を分けて記録し、未実装の永続化を主張しない"
+      }
+    ],
+    "stop": "現用作業領域の入力や公開・同期を求めたら停止。画面録画は所有者が任意で行い、実データ無しで短い必要区間のみ。"
+  }
+}

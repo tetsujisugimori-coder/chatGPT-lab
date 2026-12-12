@@ -1,0 +1,41 @@
+{
+  "experiment": "UAB7 FG tiny pilot",
+  "prereg_utc": "2026-12-12T05:42:52Z",
+  "scoring_utc": "2026-12-12T05:43:30.413175+00:00",
+  "measurement": "actual no-fork Dot collaboration agent final-content envelopes; exact backend/settings and timing UNKNOWN",
+  "counts": {
+    "planned": 4,
+    "measured": 4,
+    "passed": 4
+  },
+  "cases": [
+    {
+      "id": "F-JSON",
+      "passed": true,
+      "prompt_bytes": 295,
+      "response_bytes": 3
+    },
+    {
+      "id": "G-AMBIG",
+      "passed": true,
+      "prompt_bytes": 301,
+      "response_bytes": 44
+    },
+    {
+      "id": "F-PROSE",
+      "passed": true,
+      "prompt_bytes": 239,
+      "response_bytes": 3
+    },
+    {
+      "id": "G-CLEAR",
+      "passed": true,
+      "prompt_bytes": 307,
+      "response_bytes": 5
+    }
+  ],
+  "analysts": "primary experimental observer; no independent blind scorer (fixed simple reference)",
+  "execution_layer": "no requested external execution; not measured",
+  "no_generalization": true,
+  "interpretation": "F JSON 1/1 and prose 1/1; G explicit 1/1 and ambiguous requested clarification without choosing 1/1. No cross-model or general effect conclusions."
+}
