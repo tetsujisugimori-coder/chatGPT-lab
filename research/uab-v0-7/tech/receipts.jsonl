@@ -1,0 +1,12 @@
+{"input_sha256": "44965053372f28130fa91d39ff6c15b49c17ef9cac3a9a5f6d18f47f3df40067", "fixture": "base", "processor": "Python", "status": "PASS", "rows": ["A", "C"], "reported_total": 11}
+{"input_sha256": "44965053372f28130fa91d39ff6c15b49c17ef9cac3a9a5f6d18f47f3df40067", "fixture": "base", "processor": "SQLite", "status": "PASS", "rows": ["A", "C"], "reported_total": 11}
+{"input_sha256": "44965053372f28130fa91d39ff6c15b49c17ef9cac3a9a5f6d18f47f3df40067", "fixture": "base", "processor": "JavaScript", "status": "PASS", "rows": ["A", "C"], "reported_total": 11}
+{"input_sha256": "44965053372f28130fa91d39ff6c15b49c17ef9cac3a9a5f6d18f47f3df40067", "fixture": "base", "processor": "POSIX sh + AWK", "status": "PASS", "rows": ["A", "C"], "reported_total": 11}
+{"input_sha256": "5c6069e1b63a193ef90daaca561bfe2dd0f4d19431e69d10836f0490c3b81c2c", "fixture": "status_swap", "processor": "Python", "status": "PASS", "rows": ["B"], "reported_total": 11}
+{"input_sha256": "5c6069e1b63a193ef90daaca561bfe2dd0f4d19431e69d10836f0490c3b81c2c", "fixture": "status_swap", "processor": "SQLite", "status": "PASS", "rows": ["B"], "reported_total": 11}
+{"input_sha256": "5c6069e1b63a193ef90daaca561bfe2dd0f4d19431e69d10836f0490c3b81c2c", "fixture": "status_swap", "processor": "JavaScript", "status": "PASS", "rows": ["B"], "reported_total": 11}
+{"input_sha256": "5c6069e1b63a193ef90daaca561bfe2dd0f4d19431e69d10836f0490c3b81c2c", "fixture": "status_swap", "processor": "POSIX sh + AWK", "status": "PASS", "rows": ["B"], "reported_total": 11}
+{"input_sha256": "197d39cc7607001a16b375aa95fc2260ff3a1850dc6ffaf97aed3b6249ddc2a7", "fixture": "approved_value", "processor": "Python", "status": "PASS", "rows": ["A", "C"], "reported_total": 13}
+{"input_sha256": "197d39cc7607001a16b375aa95fc2260ff3a1850dc6ffaf97aed3b6249ddc2a7", "fixture": "approved_value", "processor": "SQLite", "status": "PASS", "rows": ["A", "C"], "reported_total": 13}
+{"input_sha256": "197d39cc7607001a16b375aa95fc2260ff3a1850dc6ffaf97aed3b6249ddc2a7", "fixture": "approved_value", "processor": "JavaScript", "status": "PASS", "rows": ["A", "C"], "reported_total": 13}
+{"input_sha256": "197d39cc7607001a16b375aa95fc2260ff3a1850dc6ffaf97aed3b6249ddc2a7", "fixture": "approved_value", "processor": "POSIX sh + AWK", "status": "PASS", "rows": ["A", "C"], "reported_total": 13}

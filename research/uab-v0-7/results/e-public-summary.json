@@ -1,0 +1,26 @@
+{
+  "experiment": "UAB7-E mini-pilot (separate from 003)",
+  "prereg_utc": "2026-12-12T05:43:51Z",
+  "observed_through_utc": "2026-12-12T05:44:46.615606+00:00",
+  "model_route": "four fresh no-fork Dot collaboration agents; backend exact identity/version/settings unknown; no paid APIs",
+  "exact_score": "ASCII output, format and content both strict",
+  "counts": {
+    "modern": {
+      "planned": 2,
+      "observed": 2,
+      "passed": 2
+    },
+    "business": {
+      "planned": 2,
+      "observed": 2,
+      "passed": 2
+    }
+  },
+  "blind_review": "4/4 agreement",
+  "limitations": [
+    "One simple task with possible ceiling effect; finite, potentially correlated sessions.",
+    "Voicing, punctuation and prompt length covary; equal result is not proof of equivalence.",
+    "No provider token counts or per-response timings; an observed session window is not latency.",
+    "003 remains 18/60; 42 blocked by unresolved identity/settings."
+  ]
+}

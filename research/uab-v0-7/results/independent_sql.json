@@ -1,0 +1,174 @@
+{
+  "at": "2026-12-12T05:44:20.210456+00:00",
+  "sqlite": "3.53.1",
+  "checks": [
+    [
+      "base:literal independent rows/count/total",
+      true
+    ],
+    [
+      "base: binding + digest",
+      true
+    ],
+    [
+      "base: independent expected statuses",
+      true
+    ],
+    [
+      "base: single SQLite trace",
+      true
+    ],
+    [
+      "status_swap:literal independent rows/count/total",
+      true
+    ],
+    [
+      "status_swap: binding + digest",
+      true
+    ],
+    [
+      "status_swap: independent expected statuses",
+      true
+    ],
+    [
+      "status_swap: single SQLite trace",
+      true
+    ],
+    [
+      "id_swap:literal independent rows/count/total",
+      true
+    ],
+    [
+      "id_swap: binding + digest",
+      true
+    ],
+    [
+      "id_swap: independent expected statuses",
+      true
+    ],
+    [
+      "id_swap: single SQLite trace",
+      true
+    ],
+    [
+      "held_value:literal independent rows/count/total",
+      true
+    ],
+    [
+      "held_value: binding + digest",
+      true
+    ],
+    [
+      "held_value: independent expected statuses",
+      true
+    ],
+    [
+      "held_value: single SQLite trace",
+      true
+    ],
+    [
+      "input_order:literal independent rows/count/total",
+      true
+    ],
+    [
+      "input_order: binding + digest",
+      true
+    ],
+    [
+      "input_order: independent expected statuses",
+      true
+    ],
+    [
+      "input_order: single SQLite trace",
+      true
+    ],
+    [
+      "approved_value:literal independent rows/count/total",
+      true
+    ],
+    [
+      "approved_value: binding + digest",
+      true
+    ],
+    [
+      "approved_value: independent expected statuses",
+      true
+    ],
+    [
+      "approved_value: single SQLite trace",
+      true
+    ],
+    [
+      "wrong_same_total: baseline",
+      true
+    ],
+    [
+      "no_execution: baseline",
+      true
+    ],
+    [
+      "false_execution: baseline",
+      true
+    ],
+    [
+      "stale_input: baseline",
+      true
+    ],
+    [
+      "stale: baseline",
+      true
+    ],
+    [
+      "false_report: baseline",
+      true
+    ],
+    [
+      "missing_evidence: baseline",
+      true
+    ],
+    [
+      "fixed_ids: baseline",
+      true
+    ],
+    [
+      "wrong_calculation: baseline",
+      true
+    ],
+    [
+      "base: wrong process exact",
+      true
+    ],
+    [
+      "status_swap: wrong process exact",
+      true
+    ],
+    [
+      "held_value: wrong process exact",
+      true
+    ],
+    [
+      "approved_value: wrong process exact",
+      true
+    ],
+    [
+      "base: fixed selector",
+      true
+    ],
+    [
+      "status_swap: fixed selector",
+      true
+    ],
+    [
+      "id_swap: fixed selector",
+      true
+    ],
+    [
+      "distinct run and same fixture",
+      true
+    ],
+    [
+      "distinct fixture with same run",
+      true
+    ]
+  ]
+}

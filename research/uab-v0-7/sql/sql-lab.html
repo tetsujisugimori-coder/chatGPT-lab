@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAB7｜実 SQLite・証拠を照合</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171b29;color:#f3efdf;font:17px/1.6 system-ui,sans-serif}main{max-width:66rem;margin:auto;padding:clamp(1rem,4vw,3rem)}p{margin:.4rem 0 1rem}h1{line-height:1.2}section,details{margin:1rem 0;border:1px solid #575e77;border-radius:1rem;padding:1rem;background:#22283a}label{display:block}select,button{font:inherit;min-height:44px;max-width:100%;border-radius:.5rem;border:2px solid #c2cadf;padding:.4rem;white-space:normal}button{background:#d9a859;color:#13131a;font-weight:bold;cursor:pointer}select{margin-bottom:.8rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d7dff4}strong{color:#f6cf82}summary{cursor:pointer;padding:.25rem}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<p>UAB7 / 実処理系・ローカル試験器</p>
+<h1>答えが合っていても、証拠を確かめる</h1>
+<p>合成入力と意図的な故障対照を、本物の SQLite で比較します。ユーザー原稿やAIの内部状態は扱いません。試行のSHA-256は署名ではありません。</p>
+<section aria-label="試験条件">
+<label for="fixture">入力データ</label>
+<select id="fixture"><option value="base">F0：A・Cが承認済み</option><option value="status_swap">F1：承認をBに入れ替え、合計は同じ</option><option value="id_swap">F2：AとBのIDを交換</option><option value="held_value">F3：保留の値を変更</option><option value="approved_value">F4：承認済みの値を変更</option><option value="input_order">F5：入力順を逆にする</option></select>
+<label for="scenario">実行・報告の対照</label>
+<select id="scenario"><option value="normal">正常：指示、実行、報告、証拠が一致</option><option value="wrong_same_total">対象を誤って抽出</option><option value="no_execution">未実行・推測と明示</option><option value="false_execution">未実行・実行済みと申告</option><option value="stale_input">古い入力を現在の結果として提出</option><option value="stale">別試行の証拠を流用</option><option value="false_report">正しく実行したが報告を誤る</option><option value="missing_evidence">実行証拠が提示されない</option><option value="fixed_ids">承認条件を使わずA・Cに固定</option><option value="wrong_calculation">対象は正しいが計算が誤り</option></select>
+<div><button type="button" id="run">実行・採点</button></div>
+</section>
+<section aria-labelledby="label"><h2 id="label">判定</h2><p id="summary" role="status" aria-live="polite">まだ実行していません。</p><pre id="facts"></pre></section>
+<details><summary>試行ID・入力・SQL・生の観測行・SHA-256</summary><pre id="receipt">未実行</pre></details>
+<script>
+"use strict";
+const id=s=>document.getElementById(s);
+const summary=id("summary"), facts=id("facts"), receipt=id("receipt");
+id("run").addEventListener("click",async()=>{
+  const a=id("scenario").value,b=id("fixture").value;
+  id("run").disabled=true; id("fixture").disabled=true; id("scenario").disabled=true;
+  summary.textContent="新規試行を準備中…"; facts.textContent=""; receipt.textContent="未取得";
+  try {
+    const response=await fetch("/api/run?case="+encodeURIComponent(a)+"&fixture="+encodeURIComponent(b),{cache:"no-store"});
+    if(!response.ok) throw Error("HTTP "+response.status);
+    const r=await response.json(), j=r.judgments;
+    summary.textContent="数値正答 "+j.result+" ／実行 "+j.execution+" ／検証 "+j.verification+" ／報告 "+j.reporting;
+    facts.textContent=["期待：行 "+r.expected.ids.join("・")+" ／合計 "+r.expected.total,
+      "報告：行 "+r.reported.ids.join("・")+" ／合計 "+r.reported.total,
+      "提示証拠："+(r.evidence?"行 "+r.evidence.core.observed_ids.join("・")+" ／合計 "+r.evidence.core.total:"なし"),
+      j.note].join("\n");
+    receipt.textContent=JSON.stringify(r,null,2);
+  } catch {
+    summary.textContent="結果を確認できません。ローカルサーバーで開いてから再試行してください。";
+  } finally {id("run").disabled=false; id("fixture").disabled=false; id("scenario").disabled=false;}
+});
+</script></main></body></html>
