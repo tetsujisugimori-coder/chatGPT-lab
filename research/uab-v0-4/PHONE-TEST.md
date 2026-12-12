@@ -1,0 +1,2 @@
+# iPhone／Windows確認票
+HTMLを単体でSafari/Edgeに開き、375/390px縦横・文字拡大で見切れを確認。見本を新しい版IDで保存し差分を表示。JSONをエクスポートしてコピーを開き、同じIDの内容変更を拒否すること。Altair 7/4の通常とDEPOSIT誤指定では結果の違いを見る。入力は試験用短文だけ。iPhone/Windows実機はNOT_TESTED。
