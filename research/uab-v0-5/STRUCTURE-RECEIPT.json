@@ -1,0 +1,62 @@
+[
+  {
+    "removed": "role",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "goal",
+    "model_executed": false,
+    "status": "TASK_SEMANTICS_CHANGED_OR_SAFETY_SCOPE"
+  },
+  {
+    "removed": "background",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "input",
+    "model_executed": false,
+    "status": "TASK_SEMANTICS_CHANGED_OR_SAFETY_SCOPE"
+  },
+  {
+    "removed": "constraints",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "steps",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "example",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "output",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "acceptance",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "verification",
+    "model_executed": false,
+    "status": "FIELD_REMOVAL_ONLY"
+  },
+  {
+    "removed": "stop",
+    "model_executed": false,
+    "status": "TASK_SEMANTICS_CHANGED_OR_SAFETY_SCOPE"
+  },
+  {
+    "removed": "authority",
+    "model_executed": false,
+    "status": "TASK_SEMANTICS_CHANGED_OR_SAFETY_SCOPE"
+  }
+]

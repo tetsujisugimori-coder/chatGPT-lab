@@ -1,0 +1,226 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"><title>UAB5 研究室</title>
+<style>
+:root{color-scheme:light;--bg:#f2f7f4;--surface:#fff;--text:#15302c;--accent:#17664d;--line:#a6c8ba;--soft:#dfede4}
+body.magic{color-scheme:dark;--bg:#17111e;--surface:#271d32;--text:#ffedcd;--accent:#f6c77f;--line:#9b766e;--soft:#3b2d42}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font:16px/1.6 system-ui,sans-serif}header,main{max-width:1160px;margin:auto;padding:clamp(14px,3vw,34px)}header{padding-bottom:4px}h1,h2{line-height:1.15}h1{font-size:clamp(2rem,7vw,4.5rem);margin:.34em 0}h2{font-size:clamp(1.4rem,4vw,2rem)}a{color:var(--accent)}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.small{font-size:.9rem}.tag{font-weight:700;color:var(--accent);letter-spacing:.06em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:.8rem}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.card,section:not(.mini){border:1px solid var(--line);border-radius:12px;padding:.95rem;background:var(--surface);margin:0 0 1rem;overflow-wrap:anywhere}.card{margin:0}.card h3{margin-top:0}.part{border:1px solid var(--line);border-radius:8px;padding:.55rem;margin-bottom:.5rem}.part .bar label{margin:0 auto 0 0}label{display:block;margin:.45rem 0 .15rem}button,input,select,textarea{font:inherit;color:inherit;max-width:100%;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:.45rem;min-height:44px}button{cursor:pointer;background:var(--soft)}button[disabled]{opacity:.6;cursor:not-allowed}textarea{width:100%;min-height:4rem;resize:vertical}.long{min-height:9rem}pre,output{font:inherit;display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:.6rem;min-width:0}summary{cursor:pointer;padding:.45rem 0}.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:.6rem}.choice input,.choice select{width:100%}button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}@media(max-width:660px){.cols{grid-template-columns:1fr}} strong{overflow-wrap:anywhere}
+</style>
+<header><p class="tag">UAB / 05　指示技術の実験と検証</p><h1 id="title">指示研究室</h1><p>何を人が指定し、どこを機械が判断し、結果をどう確かめるか。表示を変えても観察票・証拠・判定は変わりません。</p><div class="bar"><button id="theme" aria-pressed="false">魔導書庫表示</button><a href="#ide">構造編集</a><a href="#ritual">反復と採点</a><a href="#archive">失敗事例・原票</a><a href="#annex">歴史・評価資料</a></div></header>
+<main><section id="map"><h2>研究部門の入口</h2><div class="grid">
+<article class="card"><h3>AI性能研究</h3><p>モデル、製品、実行モード、環境、ツール・権限は別欄。異種の結果を同じ順位にしません。</p><a href="#annex">公開評価と独自実験</a></article>
+<article class="card"><h3>プロンプト技術</h3><p>12要素の編集、一要素除去、版差分を観察。</p><a href="#ide">Prompt IDE</a></article>
+<article class="card"><h3>指示技術史</h3><p>抽象度と委任は別。SQLの選択条件とAIの判断を同一視しません。</p><a href="#annex">歴史と操作展示</a></article>
+<article class="card"><h3>魔導書庫</h3><p>外観は魔術、内部は科学。儀式＝反復試験、神託＝回答、異端審問＝採点。</p><a href="#ritual">条件と結果</a></article>
+</div></section>
+<section id="ide"><p class="tag" id="ideLabel">共通研究基盤 / Prompt IDE</p><h2>版をつくる</h2><p>草稿は保存版と別。構造化した指示を外部に送信しません。</p><div class="cols"><div><label for="raw">プロンプト原文（構造とは別）</label><textarea id="raw" class="long"></textarea><div class="choice"><label>新しい版ID<input id="rid" value="v1"></label><label>変更理由<input id="reason" placeholder="例：基本条件"></label><label>親版<select id="parent"></select></label></div><div class="bar"><button id="save">新しい版として保存</button><button id="useAssembly">組立結果を草稿へコピー</button><button id="showDiff">親版と最初の差を比較</button></div><pre id="difference">未比較</pre><label for="omit">除去対象（一要素のみ）</label><select id="omit"></select><pre id="ablate"></pre></div><div><details open><summary>指示要素を編集・付け外し・並べ替え</summary><div id="parts"></div></details></div></div></section>
+<section id="ritual"><p class="tag" id="trialLabel">手入力／合成／未実施を分離</p><h2>反復・採点台帳</h2><p>この画面は外部AIを起動しません。手動で入力した来歴・採点をシステムが認証するわけではありません。環境・モデルの不明値はUNKNOWN。</p>
+<div class="choice"><label>試行ID<input id="tid" placeholder="trial-01"></label><label>対象版<select id="applied"></select></label><label>比較条件<input id="condition" placeholder="例：現代語｜環境UNKNOWN"></label><label>反復番号<input id="round" type="number" min="1" max="60" value="1"></label><label>区分<select id="mode"></select></label><label>採点<select id="score"><option value="">未採点</option><option value="1">合格</option><option value="0">不合格</option></select></label></div>
+<label for="response">可視回答原文・記録</label><textarea id="response"></textarea><div class="cols"><div><label for="observation">観察事実（音声認識・操作・応答・確認要求など）</label><textarea id="observation"></textarea></div><div><label for="interpretation">評価者の解釈（観察とは別）</label><textarea id="interpretation"></textarea></div></div><label>取得元メモ（秘密情報は入れない）<input id="source" placeholder="製品、モード、観察時刻、記録参照"></label><button id="add">観察票に追加</button><h3>版・条件・区分別</h3><pre id="metrics">未登録</pre></section>
+<section id="archive"><p class="tag" id="archiveLabel">証拠と復元</p><h2>失敗事例・原票</h2><div class="bar"><label>検索<input id="search" type="search"></label><label><input id="fails" type="checkbox">不合格のみ</label></div><div id="records"></div><details><summary>JSONを持ち出す／再取込する</summary><p>このタブ内のみ。JSONを手元に保存し、再取込してください。保存成功・最新性・長期保全は別。原文を含むJSON/Markdownの共有には注意。CSVは要約のみ。最大128版・360試行かつ50万文字列単位。</p><div class="bar"><button id="showJson">JSON</button><button id="showMd">Markdown（採点要約）</button><button id="showCsv">CSV（採点要約）</button><button id="importJson">JSONを検査して追加</button><button id="selectText">出力を選択</button></div><textarea id="exchange" class="long" aria-label="入出力"></textarea></details><output id="status" aria-live="polite">まだ保存していません。</output></section>
+<section id="annex"><h2>歴史・公開評価・実測資料</h2><section id="results"><h2>儀式結果・文体実験003</h2><p><strong>今回18/60、未実施42。</strong> 3難度×2文体の各3回。現代語9/9、古文風9/9。全条件で差は観測されませんでした。同等性・無効果の証明ではありません。可視回答の原文は本人向け版のみ。内部モデル、時間、費用・トークンはUNKNOWN。</p><p>簡単・中程度は002と同じ、複雑側は重複・順序・例外を含む新課題。各セル3/3のWilson 95%区間は約44–100%（モデル化した参考、一般化不可）。</p></section>
+<section id="bench"><h2>出典と公開受領票</h2><p><a href="https://www.swebench.com/" rel="noopener noreferrer">SWE-bench</a> 固定323行、<a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset" rel="noopener noreferrer">Arena</a> 公開3行。別指標を合算しない。定期稼働はなし。</p></section>
+<section id="history-lab"><h2>指示技術・操作実験室</h2><p>同じ数値でも、選んだ行が違えば失敗。SQLの条件反転という模擬故障で、出力と処理過程を比べる。</p><div id="historyMount"></div><template id="historyTemplate"><style>
+*{box-sizing:border-box}:host{display:block;min-width:0;background:#f7f1e4;color:#242e2b;font:16px/1.65 system-ui;margin:0}main,header{max-width:1000px;margin:auto;padding:1rem}header{background:#163c34;color:#fff8dc}a{color:#145145;overflow-wrap:anywhere}header a{color:#ffdb8d}section{background:#fffdf8;border:1px solid #d1c5a9;border-radius:12px;padding:clamp(12px,3vw,24px);margin:1rem 0}h1,h2,h3{line-height:1.2}button,select,input{font:inherit;max-width:100%;min-height:44px}button,select{padding:.35rem .65rem}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem}.human,.machine{border-left:5px solid #a24e13;padding-left:.75rem}.machine{border-color:#1d7665}pre{background:#eaf4ee;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem}li{margin:.35rem 0}.bad{color:#8b2920}summary{cursor:pointer}label{display:block;margin:.4rem 0}nav{display:flex;flex-wrap:wrap;gap:.8rem}
+</style><header><p>UAB 05 · 指示技術史</p><h1>同じ11、異なる責任</h1><p>人が何を入力し、機械は何を決めるのか。抽象度と委任は別物です。</p><nav><a href="#hist-lab">操作実験室</a><a href="#hist-axes">10軸</a><a href="#hist-timeline">史料・系統</a></nav></header><main>
+<section id="hist-lab"><h2>共通課題：確定した値だけ合計</h2><p>原票 A=7、B=11、C=4。初期状態では A/C が確定。第4次のAltair加算例を別モードとして引き継ぎます。</p>
+<fieldset><legend>原票の状態</legend><label><input type="checkbox" id="hist-A" checked>A 7 確定</label><label><input type="checkbox" id="hist-B">B 11 確定</label><label><input type="checkbox" id="hist-C" checked>C 4 確定</label></fieldset>
+<label for="hist-mode">指示技術</label><select id="hist-mode"></select><label><input type="checkbox" id="hist-fault">方式別の故障対照を入れる</label>
+<button id="hist-reset" type="button">初期状態</button> <button id="hist-step" type="button">段階送り</button> <button id="hist-run" type="button">最後まで実行</button>
+<p id="hist-status"></p><div class="flow"><div class="human"><h3>人が指定</h3><p id="hist-human"></p><pre id="hist-instruction"></pre></div><div class="machine"><h3>機械側の処理</h3><p id="hist-machine"></p><pre id="hist-trace"></pre></div></div><p id="hist-result" aria-live="polite"></p><p id="hist-fix"></p><p>区別：ここで実行するのはJavaScript上の教材だけ。歴史機器・完全エミュレーター・BASIC処理系・SQLエンジン・AI製品・音声は起動しません。表示した入力例は該当技術の例です。</p></section>
+<section id="hist-axes"><h2>10軸で見る</h2><p>モードを変えると具体例が変わります。点数・総合順位はありません。</p><ol id="hist-axlist"></ol><p>SQLの抽象度は高くても、自由に新しい作業を考える権限は付与されません。逆に低水準のプログラムにも、許された領域では大きな実行権限を与えられます。</p></section>
+<section id="hist-timeline"><h2>史料・技術系統</h2><p>年代は発明・発表・運用など別種の目印。置換順ではなく、媒体・操作・目的の併存として見る。出典へのリンクと独自要約のみ。</p><div id="hist-sources"></div><p><a href="#hist-lab">操作に戻る</a></p></section></main></template></section><p>資料が未登録のときは結果を補完しません。</p></section></main>
+<script>
+const CAP=500000, SECTIONS=["役割","目的","背景","入力","制約","実行手順","具体例","出力形式","受入条件","検証要求","停止条件","権限・委任範囲"];
+const kinds=["手動観察（未認証）","合成試験","記録再生（未認証）","未実施"];
+function need(b,s){if(!b)throw Error(s)}
+function str(v,n){return typeof v==="string"&&v.length<=n}
+function scalar(v,n){return str(v,n)&&!/(?:[\ud800-\udbff](?![\udc00-\udfff])|(?:^|[^\ud800-\udbff])[\udc00-\udfff])/.test(v)}
+function key(v){return typeof v==="string"&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,59}$/.test(v)}
+function keys(o,k){return o&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).sort().join(",")===k.split(",").sort().join(",")}
+function record(row){
+ need(keys(row,"id,parent,reason,parts,raw"),"版の項目が不正");
+ need(key(row.id)&&(row.parent===null||key(row.parent))&&row.parent!==row.id,"版ID/親版IDが不正");
+ need(scalar(row.raw,30000)&&scalar(row.reason,512)&&row.reason.trim(),"原文・変更理由が不正");
+ need(Array.isArray(row.parts)&&row.parts.length===SECTIONS.length,"構成要素が不足");
+ let found=new Set();
+ for(const p of row.parts){need(keys(p,"name,on,text")&&SECTIONS.includes(p.name)&&!found.has(p.name)&&typeof p.on==="boolean"&&scalar(p.text,10000),"構成要素が不正");found.add(p.name)}
+ return {id:row.id,parent:row.parent,reason:row.reason,parts:row.parts.map(p=>({name:p.name,on:p.on,text:p.text})),raw:row.raw}
+}
+function trial(row){
+ need(keys(row,"id,revision,condition,round,mode,response,score,observation,interpretation,source"),"観察票の項目が不正");
+ need(key(row.id)&&key(row.revision)&&scalar(row.condition,144)&&row.condition.trim()&&Number.isInteger(row.round)&&row.round>=1&&row.round<=60,"試行ID・条件・回が不正");
+ need(kinds.includes(row.mode)&&scalar(row.response,30000)&&[null,0,1].includes(row.score)&&(row.mode!=="未実施"||(row.score===null&&row.response==="")),"回答・得点・試行区分が不正");
+ need(scalar(row.observation,3000)&&scalar(row.interpretation,3000)&&scalar(row.source,512),"来歴または観察欄が不正");
+ return {id:row.id,revision:row.revision,condition:row.condition,round:row.round,mode:row.mode,response:row.response,score:row.score,observation:row.observation,interpretation:row.interpretation,source:row.source}
+}
+function serialize(st){return JSON.stringify(st,null,2)}
+function merge(st,x){
+ need(keys(x,"schema,revisions,trials")&&x.schema==="uab5-ledger/1"&&Array.isArray(x.revisions)&&Array.isArray(x.trials)&&x.revisions.length<=128&&x.trials.length<=360,"未知の形式、または収録上限超過");
+ const revisions=new Map(st.revisions.map(r=>[r.id,r])),trials=new Map(st.trials.map(r=>[r.id,r]));
+ const seenR=new Set(),seenT=new Set();
+ const add=(map,r,seen)=>{need(!seen.has(r.id),"入力内の重複ID");seen.add(r.id);need(!map.has(r.id)||JSON.stringify(map.get(r.id))===JSON.stringify(r),"既存IDと内容が衝突：非上書き");map.set(r.id,r)};
+ for(const inRow of x.revisions){const r=record(inRow);add(revisions,r,seenR)}
+ for(const r of revisions.values()){let at=r;const chain=new Set();while(at.parent!==null){need(!chain.has(at.id),"循環参照");chain.add(at.id);const parent=revisions.get(at.parent);need(parent,"親版なし");at=parent}}
+ for(const inRow of x.trials){const r=trial(inRow);need(revisions.has(r.revision),"試行の参照版なし");add(trials,r,seenT)}
+ const slots=new Set();
+ for(const t of trials.values()){const signature=JSON.stringify([t.revision,t.condition,t.round,t.mode]);need(!slots.has(signature),"同一版・条件・回・区分が重複");slots.add(signature)}
+ const next={schema:"uab5-ledger/1",revisions:[...revisions.values()],trials:[...trials.values()]};
+ need(next.revisions.length<=128&&next.trials.length<=360&&serialize(next).length<=CAP,"再取込可能な上限を超えました");return next
+}
+function fresh(){return {schema:"uab5-ledger/1",revisions:[],trials:[]}}
+function load(st,raw){need(raw.length<=CAP,"入力上限超過");return merge(st,JSON.parse(raw))}
+function diff(a,b){const aa=a.split("\n"),bb=b.split("\n");let n=0;while(n<aa.length&&n<bb.length&&aa[n]===bb[n])n++;return a===b?"差分なし":"最初の差: "+(n+1)+"行\n前: "+(aa[n]===undefined?"（なし）":aa[n])+"\n後: "+(bb[n]===undefined?"（なし）":bb[n])}
+function compile(parts,omit){return parts.filter(p=>p.on&&p.name!==omit&&p.text).map(p=>"["+p.name+"]\n"+p.text).join("\n\n")}
+function count(st){
+ const m=new Map();
+ for(const t of st.trials){const k=JSON.stringify([t.revision,t.condition,t.mode]);let g=m.get(k)||{revision:t.revision,condition:t.condition,mode:t.mode,total:0,scored:0,pass:0};g.total++;if(t.score!==null){g.scored++;g.pass+=t.score}m.set(k,g)}
+ return [...m.values()]
+}
+function csvValue(v){let x=String(v??"");if(/^[\p{White_Space}]*[=+\-@]|^[\t\r\n]/u.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}
+function csv(st){return [["id","revision","condition","round","mode","score","source"],...st.trials.map(t=>[t.id,t.revision,t.condition,t.round,t.mode,t.score,t.source])].map(xs=>xs.map(csvValue).join(",")).join("\r\n")}
+globalThis.Ledger={CAP,SECTIONS,kinds,fresh,merge,load,serialize,record,trial,diff,compile,count,csv};
+</script><script>
+(function(){
+const $=id=>document.getElementById(id), L=Ledger, val=id=>$(id).value;
+const make=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
+let state=L.fresh(), parts=L.SECTIONS.map(name=>({name,on:true,text:""}));
+const explain=x=>{$("status").textContent=x};
+const act=f=>()=>{try{f()}catch(e){explain("停止： "+e.message)}};
+function move(i,j){if(j<0||j>=parts.length)return;[parts[i],parts[j]]=[parts[j],parts[i]];panel();}
+function panel(){
+ $("parts").replaceChildren(...parts.map((p,i)=>{
+   const box=make("div");box.className="part";const b=make("div");b.className="bar";
+   const heading=make("label");const check=make("input");check.type="checkbox";check.checked=p.on;check.onchange=()=>{p.on=check.checked;rebuild()};heading.append(check,document.createTextNode(" "+p.name));
+   const up=make("button","↑");up.type="button";up.setAttribute("aria-label",p.name+"を上へ");up.disabled=i===0;up.onclick=()=>move(i,i-1);
+   const down=make("button","↓");down.type="button";down.setAttribute("aria-label",p.name+"を下へ");down.disabled=i===parts.length-1;down.onclick=()=>move(i,i+1);
+   b.append(heading,up,down);const a=make("textarea");a.value=p.text;a.setAttribute("aria-label",p.name+"の内容");a.oninput=()=>{p.text=a.value;rebuild()};box.append(b,a);return box
+ }));rebuild();
+}
+function opt(sel,value,label=value){let e=make("option",label);e.value=value;sel.append(e)}
+function ref(id,initial){const e=$(id),v=e.value;e.replaceChildren();opt(e,"",initial);for(const rev of state.revisions)opt(e,rev.id);e.value=state.revisions.some(x=>x.id===v)?v:""}
+function rebuild(){
+ const name=val("omit");$("ablate").textContent=(name?"除去: "+name+"\n\n":"組立結果\n\n")+L.compile(parts,name);
+}
+function view(){
+ const failed=$("fails").checked,q=val("search").trim().toLowerCase(), target=$("records");
+ const groups=L.count(state);
+ $("metrics").textContent=groups.length?groups.map(g=>g.revision+" ／ "+g.condition+" ／ "+g.mode+"\n記録 "+g.total+"・採点 "+g.scored+"・合格 "+g.pass).join("\n\n"):"未登録";
+ const rows=state.trials.filter(x=>(!failed||x.score===0)&&JSON.stringify(x).toLowerCase().includes(q));
+ target.replaceChildren(...rows.map(x=>{
+    const d=make("details"), h=make("summary",x.id+" ／ "+x.condition+" ／ "+x.mode+" ／ "+(x.score===null?"未採点":x.score?"合格":"不合格"));
+    const r=state.revisions.find(z=>z.id===x.revision);
+    d.append(h,make("p","版 "+x.revision+"・"+x.round+"回目・取得元 "+(x.source||"UNKNOWN")),make("pre","原文\n"+r.raw),make("pre","回答\n"+(x.response||"（空）")),make("pre","観察\n"+x.observation+"\n解釈\n"+x.interpretation));return d
+ }));
+ if(!rows.length)target.append(make("p","該当記録なし"));
+}
+function refresh(){ref("parent","なし");ref("applied","選択");view()}
+$("theme").onclick=()=>{
+ const on=document.body.classList.toggle("magic");
+ $("theme").setAttribute("aria-pressed",String(on));$("theme").textContent=on?"通常表示":"魔導書庫表示";
+ $("title").textContent=on?"魔導書庫・儀式実行室":"指示研究室";
+ $("ideLabel").textContent=on?"魔導書と呪文 / Prompt IDE":"共通研究基盤 / Prompt IDE";
+ $("trialLabel").textContent=on?"儀式・神託・異端審問 / 観察票":"手入力／合成／未実施を分離";
+ $("archiveLabel").textContent=on?"禁書庫・封印保管庫 / 証拠と復元":"証拠と復元";
+};
+opt($("omit"),"","除去なし");for(const s of L.SECTIONS)opt($("omit"),s);
+for(const m of L.kinds)opt($("mode"),m);
+$("omit").onchange=rebuild;
+$("useAssembly").onclick=()=>{$("raw").value=L.compile(parts,"");explain("草稿だけを更新しました。保存版は変更していません。")};
+$("showDiff").onclick=()=>{const p=state.revisions.find(x=>x.id===val("parent"));$("difference").textContent=p?L.diff(p.raw,val("raw")):"親版を選んでください"};
+$("save").onclick=act(()=>{
+ const update=L.fresh();update.revisions.push({id:val("rid"),parent:val("parent")||null,reason:val("reason"),parts,raw:val("raw")});
+ state=L.merge(state,update);refresh();$("applied").value=val("rid");explain("版 "+val("rid")+" を記録。旧版は保持。")
+});
+$("add").onclick=act(()=>{
+ const update=L.fresh();const s=val("score");update.trials.push({id:val("tid"),revision:val("applied"),condition:val("condition"),round:Number(val("round")),mode:val("mode"),response:val("response"),score:s===""?null:Number(s),observation:val("observation"),interpretation:val("interpretation"),source:val("source")});
+ state=L.merge(state,update);view();explain("観察票追加。実行・来歴の認証はしていません。")
+});
+$("search").oninput=view;$("fails").onchange=view;
+$("showJson").onclick=()=>{$("exchange").value=L.serialize(state);explain("JSONはこの入力欄に表示しました。必要に応じて手元にコピーしてください。")};
+$("showCsv").onclick=()=>{$("exchange").value=L.csv(state);explain("CSV要約を表示しました。原文・回答は入れません。")};
+$("showMd").onclick=()=>{$("exchange").value="# UAB5 採点要約\n"+L.count(state).map(x=>"- "+x.revision+" "+x.condition.replace(/\r?\n/g," ")+" ("+x.mode+"): "+x.pass+"/"+x.scored+"（"+x.total+"件）").join("\n");explain("Markdown要約を表示しました。")};
+$("selectText").onclick=()=>{$("exchange").focus();$("exchange").select()};
+$("importJson").onclick=act(()=>{state=L.load(state,val("exchange"));refresh();explain("取込・照合完了。既存版は変更なし。")});
+panel();refresh();
+})();
+</script><script>(()=>{const root=document.querySelector('#historyMount').attachShadow({mode:'open'});root.append(document.querySelector('#historyTemplate').content.cloneNode(true));root.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(link){e.preventDefault();root.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView()}});
+
+'use strict';
+const $=id=>root.getElementById("hist-"+id);
+const axes=['指定情報量：何を明示するか','抽象度：手順か条件か目的か','委任：何を判断させるか','再現性：何を固定できるか','曖昧性：どう扱うか','原因特定：何を追うか','検証：どう照合するか','修正：何を変えて再実行するか','専門知識：何を知る必要があるか','権限・責任：誰が担うか'];
+const modes={
+altair:['機械語・スイッチ（Altair）','史料ベースの限定模型','足す2数を人が選び、データ番地と書込み操作を決める。','8080の加算例。選別機能なし。','入力値と番地','命令・アドレス','加算だけ','メモリと命令列','不明な目的を推定しない','番地とレジスタ','データLEDと参照値','誤った操作を直して再入力','2進・8進と前面パネル','操作者に入力・停止責任'],
+asm:['アセンブリ','命令の意味だけの合成模型','入力先と命令列を明示する。','ニーモニックに対応する演算。','レジスタ・番地','CPU操作','演算だけ','命令と環境','不正オペランドは拒否','命令とレジスタ','命令トレース','該当命令を修正','ISA・レジスタ','コード提供者と起動者'],
+basic:['高水準言語（BASIC風）','手続きの合成模型','反復と条件と足し方を書く。','固定した反復と条件を適用する。','手順・条件','反復・分岐','指定した反復','入力と処理系','構文や意味の規則','行番号と変数','合計・条件別対照','条件式を書き直す','言語とデータ構造','コードと権限を明示'],
+sql:['SQL','宣言型処理の合成模型','欲しい行と集計を指定する。','固定ルールで選択と集計。同じ計画とは限らない。','集合と集約','必要な結果','アクセス計画（教材では計画未実装）','データとDBの意味規則','構文・型・NULL規則','入力行と述語','選択集合と和','WHEREを修正','関係モデル・SQL','利用者のクエリ、DBの権限'],
+gui:['GUI','画面操作の合成模型','見える条件コントロールを選ぶ。','選んだ状態を固定処理に渡す。','画面項目','状態と操作','割当済み機能','状態と画面版','UIが選択肢を限定','設定値と履歴','フィルター表示と和','チェックを直して再実行','UIの前提','操作者とアプリ'],
+nl:['自然言語','意図解釈の合成模型','目的を言葉にする。','例示の解釈分岐を示す。AI未実行。','目的・制約','語や条件','ここではルールのみ','解釈とデータ','不足なら問い合わせ','原文と採用解釈','制約と答えを照合','曖昧語を具体化','課題の領域知識','解釈に委ねても権限は別'],
+delegate:['エージェントへの委任','委任の合成模型','目的と作業範囲・停止条件を指定する。','分解/照合の固定模型。実エージェントは未実行。','目的、禁止、納品','目的＋境界','許可された手順の選択をモデル化','履歴・環境・権限を固定','権限不明で停止','親子指示と作業ログ','独立照合','境界または採点を明示','権限・再現性の設計','委任元と実行者・検収者']
+};
+const sources=[
+['18世紀の具体例','機械式自動人形','機械の動作は作られた機構による。言葉の意味を理解する展示ではない。','https://www.mahn.ch/en/expositions/automates-jaquet-droz'],
+['1801 年表の目印','ジャカード','穴カード列は織機を制御。','https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/'],
+['1890 国勢調査で使用','Hollerith','穴カードは回答データ。織機の制御カードとは役割が異なる。','https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html'],
+['1944 年表の目印','紙テープと電子計算','Colossusのテープは処理入力。媒体が命令であるとは限らない。','https://www.computerhistory.org/timeline/1944/'],
+['1950年代 開発','FORTRAN','数式を人に近い表現で記述しコンパイラが変換。','https://softwarepreservation.computerhistory.org/FORTRAN/'],
+['1960 年表の目印','COBOL','業務記述と可搬性を志向。','https://www.computerhistory.org/timeline/1960/'],
+['1964 初期使用','BASIC','Dartmouthの時間共有と利用者向けのプログラミング。','https://exhibits.library.dartmouth.edu/s/dtss/page/people'],
+['1968 公開実演','NLS','対話操作の先行例。GUIの単独発明としない。','https://www.dougengelbart.org/content/view/209/50th/about/website.html'],
+['1970年代の開発回顧','UnixとCLI','シェルがコマンドを解釈し、手順をスクリプト化できる。','https://pdos.csail.mit.edu/6.828/2009/readings/ritchie79evolution.html'],
+['1974 論文','SEQUEL','関係データへの問い。操作方法の自由な委任とは別。','https://research.ibm.com/publications/sequel-a-struciured-english-query-language'],
+['1975 取扱説明書','Altair','入力0x80/0x81、結果0x82。元例はJMP 0で反復。操作者が停止して読む。','https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf#page=38'],
+['2011 発表','Siri','iPhone 4S発表時の音声支援。現行の性能を示さない。','https://www.apple.com/uk/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/'],
+['2022 発表','ChatGPT','会話による応答。プログラムの厳密な直接実行と区別。','https://openai.com/index/chatgpt/'],
+['2025 発表の一例','Codex','作業委任の実装例。複数エージェントの最初とは主張しない。','https://openai.com/index/introducing-codex/']
+];
+function simulate(mode, flags, fault){
+ const list=flags.map((f,i)=>({id:'ABC'[i],n:[7,11,4][i],f}));const keep=list.filter(x=>x.f),want=keep.reduce((a,b)=>a+b.n,0);
+ let instruction='', events=[], out=null, fix='故障設定を解除して再実行。';
+ if(mode==='altair'||mode==='asm'){
+  if(keep.length!==2){return {instruction:'人が値を選べ → 固定2入力',events:['選別：'+keep.map(x=>x.id).join(','),'停止：この事例は2入力のみ'],out:null,want,fix:'確定をちょうど2行にするか、別方式を使用。'};}
+  const [a,b]=keep.map(x=>x.n);let first=a,second=b;
+  if(mode==='altair'){
+   instruction='EXAMINE 0x80 → '+a+' DEPOSIT\n'+b+' '+(fault?'DEPOSIT':'DEPOSIT NEXT')+'\nRESET → RUN → STOP → EXAMINE 0x82';
+   if(fault){first=b;second=0;fix='2つ目に DEPOSIT NEXT を使う。初期メモリ0の教材対照。'}
+  }else{instruction='LDA [80h]\nMOV B,A\nLDA [81h]\n'+(fault?'SUB B':'ADD B')+'\nSTA [82h]\nJMP 0';fix='SUB B を ADD B に戻す。'}
+  const v=mode==='asm'&&fault?second-first:first+second;out=(v+256)%256;
+  events=['0x80='+first+', 0x81='+second,'A←'+first,'B←A','A←'+second,'演算後 A='+out,'0x82←'+out,'JMP 0：例は反復、操作者がSTOP'];
+ }else if(mode==='basic'){
+  instruction='FOR I=1 TO 3\n IF '+(fault?'NOT ':'')+'確定(I) THEN S=S+値(I)\nNEXT I';let s=0;
+  events=list.map(x=>{if(fault?!x.f:x.f)s+=x.n;return x.id+' → S='+s});out=s;fix='条件式を見直す。';
+ }else if(mode==='sql'){
+  instruction="SELECT COALESCE(SUM(value),0) FROM ledger WHERE state = '"+(fault?'保留':'確定')+"';";
+  const rows=list.filter(x=>fault?!x.f:x.f);out=rows.reduce((a,b)=>a+b.n,0);events=['表→述語','選択：'+rows.map(x=>x.id).join(','),'集約 '+out];fix='WHEREの状態名を戻す。空集合はCOALESCEで0。';
+ }else if(mode==='gui'){
+  instruction='フィルター：'+(fault?'なし':'確定のみ')+' → 集計';const rows=fault?list:keep;
+  out=rows.reduce((a,b)=>a+b.n,0);events=['コントロールを読む','選択：'+rows.map(x=>x.id).join(','),'合計 '+out];fix='確定のみを選択し直す。';
+ }else if(mode==='nl'){
+  instruction=fault?'必要な値を足して。':'「確定」と明記した値だけ足して。';
+  events=fault?['解釈候補：全件／確定のみ','停止：必要の意味が不明']:['解釈の例：確定だけ','照合：'+keep.map(x=>x.id).join(','),'合計 '+want];
+  out=fault?null:want;fix='選別条件を明示する。';
+ }else{
+  instruction='確定値だけ合計。'+(fault?'権限：未指定':'許可：この原票のみ読み取り。外部操作なし。');
+  events=fault?['目的を確認','停止：権限の境界なし']:['権限検査：この表の読取りだけ','選別の委任（模型）','別計算で照合','合計 '+want];
+  out=fault?null:want;fix='明示した読取範囲と独立検収を付ける。';
+ }
+ return {instruction,events,out,want,fix};
+}
+globalThis.UAB5History={simulate,modes,sources,axes};
+if(typeof document!=='undefined'){
+let seen=0;
+for(const [id,m] of Object.entries(modes)){const o=document.createElement('option');o.value=id;o.textContent=m[0];$('mode').append(o)}
+for(const [year,title,desc,url] of sources){const block=document.createElement('details'),sm=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');sm.textContent=year+'｜'+title;p.textContent=desc;a.textContent='一次・機関出典';a.href=url;a.rel='noreferrer';block.append(sm,p,a);$('sources').append(block)}
+function paint(){
+ const mode=$('mode').value,m=modes[mode],x=simulate(mode,['A','B','C'].map(k=>$(k).checked),$('fault').checked);
+ $('status').textContent=m[1]+' · '+seen+' / '+x.events.length;$('human').textContent=m[2];$('machine').textContent=m[3];$('instruction').textContent=x.instruction;$('trace').textContent=x.events.slice(0,seen).join('\n')||'未実行';
+ $('result').textContent=seen<x.events.length?'結果は未確認':x.out===null?'停止（出力なし）｜照合値 '+x.want:'出力 '+x.out+' ｜ 参照 '+x.want+(x.out===x.want?' ｜ 一致':' ｜ 不一致');
+ $('fix').textContent=seen===x.events.length&&(x.out!==x.want||$('fault').checked)?'修正候補：'+x.fix:'';
+ $('axlist').replaceChildren(...axes.map((a,i)=>{const li=document.createElement('li');li.textContent=a+' → '+m[4+i];return li}));
+}
+function reset(){seen=0;paint()}
+for(const id of ['A','B','C','mode','fault']) $(id).addEventListener('change',reset);
+$('reset').onclick=()=>{$('A').checked=true;$('B').checked=false;$('C').checked=true;$('fault').checked=false;reset()};
+$('step').onclick=()=>{const x=simulate($('mode').value,['A','B','C'].map(k=>$(k).checked),$('fault').checked);seen=Math.min(x.events.length,seen+1);paint()};
+$('run').onclick=()=>{seen=simulate($('mode').value,['A','B','C'].map(k=>$(k).checked),$('fault').checked).events.length;paint()};
+paint();
+}
+})();</script></html>

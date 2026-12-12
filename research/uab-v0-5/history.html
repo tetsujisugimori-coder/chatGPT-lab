@@ -1,0 +1,90 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAB5 · 指示技術史</title><style>
+*{box-sizing:border-box}body{background:#f7f1e4;color:#242e2b;font:16px/1.65 system-ui;margin:0}main,header{max-width:1000px;margin:auto;padding:1rem}header{background:#163c34;color:#fff8dc}a{color:#145145;overflow-wrap:anywhere}header a{color:#ffdb8d}section{background:#fffdf8;border:1px solid #d1c5a9;border-radius:12px;padding:clamp(12px,3vw,24px);margin:1rem 0}h1,h2,h3{line-height:1.2}button,select,input{font:inherit;max-width:100%;min-height:44px}button,select{padding:.35rem .65rem}.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:.75rem}.human,.machine{border-left:5px solid #a24e13;padding-left:.75rem}.machine{border-color:#1d7665}pre{background:#eaf4ee;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem}li{margin:.35rem 0}.bad{color:#8b2920}summary{cursor:pointer}label{display:block;margin:.4rem 0}nav{display:flex;flex-wrap:wrap;gap:.8rem}
+</style><header><p>UAB 05 · 指示技術史</p><h1>同じ11、異なる責任</h1><p>人が何を入力し、機械は何を決めるのか。抽象度と委任は別物です。</p><nav><a href="#lab">操作実験室</a><a href="#axes">10軸</a><a href="#timeline">史料・系統</a></nav></header><main>
+<section id="lab"><h2>共通課題：確定した値だけ合計</h2><p>原票 A=7、B=11、C=4。初期状態では A/C が確定。第4次のAltair加算例を別モードとして引き継ぎます。</p>
+<fieldset><legend>原票の状態</legend><label><input type="checkbox" id="A" checked>A 7 確定</label><label><input type="checkbox" id="B">B 11 確定</label><label><input type="checkbox" id="C" checked>C 4 確定</label></fieldset>
+<label for="mode">指示技術</label><select id="mode"></select><label><input type="checkbox" id="fault">方式別の故障対照を入れる</label>
+<button id="reset" type="button">初期状態</button> <button id="step" type="button">段階送り</button> <button id="run" type="button">最後まで実行</button>
+<p id="status"></p><div class="flow"><div class="human"><h3>人が指定</h3><p id="human"></p><pre id="instruction"></pre></div><div class="machine"><h3>機械側の処理</h3><p id="machine"></p><pre id="trace"></pre></div></div><p id="result" aria-live="polite"></p><p id="fix"></p><p>区別：ここで実行するのはJavaScript上の教材だけ。歴史機器・完全エミュレーター・BASIC処理系・SQLエンジン・AI製品・音声は起動しません。表示した入力例は該当技術の例です。</p></section>
+<section id="axes"><h2>10軸で見る</h2><p>モードを変えると具体例が変わります。点数・総合順位はありません。</p><ol id="axlist"></ol><p>SQLの抽象度は高くても、自由に新しい作業を考える権限は付与されません。逆に低水準のプログラムにも、許された領域では大きな実行権限を与えられます。</p></section>
+<section id="timeline"><h2>史料・技術系統</h2><p>年代は発明・発表・運用など別種の目印。置換順ではなく、媒体・操作・目的の併存として見る。出典へのリンクと独自要約のみ。</p><div id="sources"></div><p><a href="#lab">操作に戻る</a></p></section></main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const axes=['指定情報量：何を明示するか','抽象度：手順か条件か目的か','委任：何を判断させるか','再現性：何を固定できるか','曖昧性：どう扱うか','原因特定：何を追うか','検証：どう照合するか','修正：何を変えて再実行するか','専門知識：何を知る必要があるか','権限・責任：誰が担うか'];
+const modes={
+altair:['機械語・スイッチ（Altair）','史料ベースの限定模型','足す2数を人が選び、データ番地と書込み操作を決める。','8080の加算例。選別機能なし。','入力値と番地','命令・アドレス','加算だけ','メモリと命令列','不明な目的を推定しない','番地とレジスタ','データLEDと参照値','誤った操作を直して再入力','2進・8進と前面パネル','操作者に入力・停止責任'],
+asm:['アセンブリ','命令の意味だけの合成模型','入力先と命令列を明示する。','ニーモニックに対応する演算。','レジスタ・番地','CPU操作','演算だけ','命令と環境','不正オペランドは拒否','命令とレジスタ','命令トレース','該当命令を修正','ISA・レジスタ','コード提供者と起動者'],
+basic:['高水準言語（BASIC風）','手続きの合成模型','反復と条件と足し方を書く。','固定した反復と条件を適用する。','手順・条件','反復・分岐','指定した反復','入力と処理系','構文や意味の規則','行番号と変数','合計・条件別対照','条件式を書き直す','言語とデータ構造','コードと権限を明示'],
+sql:['SQL','宣言型処理の合成模型','欲しい行と集計を指定する。','固定ルールで選択と集計。同じ計画とは限らない。','集合と集約','必要な結果','アクセス計画（教材では計画未実装）','データとDBの意味規則','構文・型・NULL規則','入力行と述語','選択集合と和','WHEREを修正','関係モデル・SQL','利用者のクエリ、DBの権限'],
+gui:['GUI','画面操作の合成模型','見える条件コントロールを選ぶ。','選んだ状態を固定処理に渡す。','画面項目','状態と操作','割当済み機能','状態と画面版','UIが選択肢を限定','設定値と履歴','フィルター表示と和','チェックを直して再実行','UIの前提','操作者とアプリ'],
+nl:['自然言語','意図解釈の合成模型','目的を言葉にする。','例示の解釈分岐を示す。AI未実行。','目的・制約','語や条件','ここではルールのみ','解釈とデータ','不足なら問い合わせ','原文と採用解釈','制約と答えを照合','曖昧語を具体化','課題の領域知識','解釈に委ねても権限は別'],
+delegate:['エージェントへの委任','委任の合成模型','目的と作業範囲・停止条件を指定する。','分解/照合の固定模型。実エージェントは未実行。','目的、禁止、納品','目的＋境界','許可された手順の選択をモデル化','履歴・環境・権限を固定','権限不明で停止','親子指示と作業ログ','独立照合','境界または採点を明示','権限・再現性の設計','委任元と実行者・検収者']
+};
+const sources=[
+['18世紀の具体例','機械式自動人形','機械の動作は作られた機構による。言葉の意味を理解する展示ではない。','https://www.mahn.ch/en/expositions/automates-jaquet-droz'],
+['1801 年表の目印','ジャカード','穴カード列は織機を制御。','https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/'],
+['1890 国勢調査で使用','Hollerith','穴カードは回答データ。織機の制御カードとは役割が異なる。','https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html'],
+['1944 年表の目印','紙テープと電子計算','Colossusのテープは処理入力。媒体が命令であるとは限らない。','https://www.computerhistory.org/timeline/1944/'],
+['1950年代 開発','FORTRAN','数式を人に近い表現で記述しコンパイラが変換。','https://softwarepreservation.computerhistory.org/FORTRAN/'],
+['1960 年表の目印','COBOL','業務記述と可搬性を志向。','https://www.computerhistory.org/timeline/1960/'],
+['1964 初期使用','BASIC','Dartmouthの時間共有と利用者向けのプログラミング。','https://exhibits.library.dartmouth.edu/s/dtss/page/people'],
+['1968 公開実演','NLS','対話操作の先行例。GUIの単独発明としない。','https://www.dougengelbart.org/content/view/209/50th/about/website.html'],
+['1970年代の開発回顧','UnixとCLI','シェルがコマンドを解釈し、手順をスクリプト化できる。','https://pdos.csail.mit.edu/6.828/2009/readings/ritchie79evolution.html'],
+['1974 論文','SEQUEL','関係データへの問い。操作方法の自由な委任とは別。','https://research.ibm.com/publications/sequel-a-struciured-english-query-language'],
+['1975 取扱説明書','Altair','入力0x80/0x81、結果0x82。元例はJMP 0で反復。操作者が停止して読む。','https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf#page=38'],
+['2011 発表','Siri','iPhone 4S発表時の音声支援。現行の性能を示さない。','https://www.apple.com/uk/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/'],
+['2022 発表','ChatGPT','会話による応答。プログラムの厳密な直接実行と区別。','https://openai.com/index/chatgpt/'],
+['2025 発表の一例','Codex','作業委任の実装例。複数エージェントの最初とは主張しない。','https://openai.com/index/introducing-codex/']
+];
+function simulate(mode, flags, fault){
+ const list=flags.map((f,i)=>({id:'ABC'[i],n:[7,11,4][i],f}));const keep=list.filter(x=>x.f),want=keep.reduce((a,b)=>a+b.n,0);
+ let instruction='', events=[], out=null, fix='故障設定を解除して再実行。';
+ if(mode==='altair'||mode==='asm'){
+  if(keep.length!==2){return {instruction:'人が値を選べ → 固定2入力',events:['選別：'+keep.map(x=>x.id).join(','),'停止：この事例は2入力のみ'],out:null,want,fix:'確定をちょうど2行にするか、別方式を使用。'};}
+  const [a,b]=keep.map(x=>x.n);let first=a,second=b;
+  if(mode==='altair'){
+   instruction='EXAMINE 0x80 → '+a+' DEPOSIT\n'+b+' '+(fault?'DEPOSIT':'DEPOSIT NEXT')+'\nRESET → RUN → STOP → EXAMINE 0x82';
+   if(fault){first=b;second=0;fix='2つ目に DEPOSIT NEXT を使う。初期メモリ0の教材対照。'}
+  }else{instruction='LDA [80h]\nMOV B,A\nLDA [81h]\n'+(fault?'SUB B':'ADD B')+'\nSTA [82h]\nJMP 0';fix='SUB B を ADD B に戻す。'}
+  const v=mode==='asm'&&fault?second-first:first+second;out=(v+256)%256;
+  events=['0x80='+first+', 0x81='+second,'A←'+first,'B←A','A←'+second,'演算後 A='+out,'0x82←'+out,'JMP 0：例は反復、操作者がSTOP'];
+ }else if(mode==='basic'){
+  instruction='FOR I=1 TO 3\n IF '+(fault?'NOT ':'')+'確定(I) THEN S=S+値(I)\nNEXT I';let s=0;
+  events=list.map(x=>{if(fault?!x.f:x.f)s+=x.n;return x.id+' → S='+s});out=s;fix='条件式を見直す。';
+ }else if(mode==='sql'){
+  instruction="SELECT COALESCE(SUM(value),0) FROM ledger WHERE state = '"+(fault?'保留':'確定')+"';";
+  const rows=list.filter(x=>fault?!x.f:x.f);out=rows.reduce((a,b)=>a+b.n,0);events=['表→述語','選択：'+rows.map(x=>x.id).join(','),'集約 '+out];fix='WHEREの状態名を戻す。空集合はCOALESCEで0。';
+ }else if(mode==='gui'){
+  instruction='フィルター：'+(fault?'なし':'確定のみ')+' → 集計';const rows=fault?list:keep;
+  out=rows.reduce((a,b)=>a+b.n,0);events=['コントロールを読む','選択：'+rows.map(x=>x.id).join(','),'合計 '+out];fix='確定のみを選択し直す。';
+ }else if(mode==='nl'){
+  instruction=fault?'必要な値を足して。':'「確定」と明記した値だけ足して。';
+  events=fault?['解釈候補：全件／確定のみ','停止：必要の意味が不明']:['解釈の例：確定だけ','照合：'+keep.map(x=>x.id).join(','),'合計 '+want];
+  out=fault?null:want;fix='選別条件を明示する。';
+ }else{
+  instruction='確定値だけ合計。'+(fault?'権限：未指定':'許可：この原票のみ読み取り。外部操作なし。');
+  events=fault?['目的を確認','停止：権限の境界なし']:['権限検査：この表の読取りだけ','選別の委任（模型）','別計算で照合','合計 '+want];
+  out=fault?null:want;fix='明示した読取範囲と独立検収を付ける。';
+ }
+ return {instruction,events,out,want,fix};
+}
+globalThis.UAB5History={simulate,modes,sources,axes};
+if(typeof document!=='undefined'){
+let seen=0;
+for(const [id,m] of Object.entries(modes)){const o=document.createElement('option');o.value=id;o.textContent=m[0];$('mode').append(o)}
+for(const [year,title,desc,url] of sources){const block=document.createElement('details'),sm=document.createElement('summary'),p=document.createElement('p'),a=document.createElement('a');sm.textContent=year+'｜'+title;p.textContent=desc;a.textContent='一次・機関出典';a.href=url;a.rel='noreferrer';block.append(sm,p,a);$('sources').append(block)}
+function paint(){
+ const mode=$('mode').value,m=modes[mode],x=simulate(mode,['A','B','C'].map(k=>$(k).checked),$('fault').checked);
+ $('status').textContent=m[1]+' · '+seen+' / '+x.events.length;$('human').textContent=m[2];$('machine').textContent=m[3];$('instruction').textContent=x.instruction;$('trace').textContent=x.events.slice(0,seen).join('\n')||'未実行';
+ $('result').textContent=seen<x.events.length?'結果は未確認':x.out===null?'停止（出力なし）｜照合値 '+x.want:'出力 '+x.out+' ｜ 参照 '+x.want+(x.out===x.want?' ｜ 一致':' ｜ 不一致');
+ $('fix').textContent=seen===x.events.length&&(x.out!==x.want||$('fault').checked)?'修正候補：'+x.fix:'';
+ $('axlist').replaceChildren(...axes.map((a,i)=>{const li=document.createElement('li');li.textContent=a+' → '+m[4+i];return li}));
+}
+function reset(){seen=0;paint()}
+for(const id of ['A','B','C','mode','fault']) $(id).addEventListener('change',reset);
+$('reset').onclick=()=>{$('A').checked=true;$('B').checked=false;$('C').checked=true;$('fault').checked=false;reset()};
+$('step').onclick=()=>{const x=simulate($('mode').value,['A','B','C'].map(k=>$(k).checked),$('fault').checked);seen=Math.min(x.events.length,seen+1);paint()};
+$('run').onclick=()=>{seen=simulate($('mode').value,['A','B','C'].map(k=>$(k).checked),$('fault').checked).events.length;paint()};
+paint();
+}
+</script></html>

@@ -1,0 +1,97 @@
+{
+  "id": "STYLE-003",
+  "planned": 60,
+  "completed": 18,
+  "not_run": 42,
+  "capture": "exact visible final text, manual transcript; not native forensic export",
+  "timing": "UNKNOWN",
+  "token_use": "UNKNOWN",
+  "internal_model": "UNKNOWN",
+  "interval_note": "Wilson 95% per-cell descriptive under independent binomial assumptions only; not proof of equivalence and same tasks repeated.",
+  "conditions": [
+    {
+      "task": "E",
+      "style": "a",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 2,
+      "response_bytes_max": 2,
+      "response_bytes_median": 2,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    },
+    {
+      "task": "E",
+      "style": "m",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 2,
+      "response_bytes_max": 2,
+      "response_bytes_median": 2,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    },
+    {
+      "task": "H",
+      "style": "a",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 20,
+      "response_bytes_max": 20,
+      "response_bytes_median": 20,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    },
+    {
+      "task": "H",
+      "style": "m",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 20,
+      "response_bytes_max": 20,
+      "response_bytes_median": 20,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    },
+    {
+      "task": "M",
+      "style": "a",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 5,
+      "response_bytes_max": 5,
+      "response_bytes_median": 5,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    },
+    {
+      "task": "M",
+      "style": "m",
+      "executed": 3,
+      "planned": 10,
+      "exact": 3,
+      "response_bytes_min": 5,
+      "response_bytes_max": 5,
+      "response_bytes_median": 5,
+      "wilson95": [
+        0.43850296436068037,
+        1.0
+      ]
+    }
+  ]
+}

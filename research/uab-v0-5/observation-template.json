@@ -1,0 +1,15 @@
+{
+  "schema": "uab5-observation-1",
+  "mode": "MANUAL_RECORDING_NOT_TESTED",
+  "product": "Siri (candidate only)",
+  "model": null,
+  "host": null,
+  "settings": null,
+  "scope": "recognition, interpretation, user confirmation, action, response",
+  "time_utc": null,
+  "observations": [],
+  "interpretation": null,
+  "evidence_reference": null,
+  "permission": null,
+  "outcome": "NOT_TESTED"
+}
