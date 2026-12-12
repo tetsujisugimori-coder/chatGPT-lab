@@ -1,0 +1,81 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'"><title>UAB 第4次 · 指示研究室</title><style>:root{color-scheme:light;--bg:#f6f7f2;--surface:#fff;--ink:#1a2723;--muted:#52645d;--line:#b9c9c1;--hi:#116449;--wash:#dbefe3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui}body.arcane{color-scheme:dark;--bg:#16111e;--surface:#21182b;--ink:#f5e7cc;--muted:#d0bda8;--line:#886671;--hi:#ffd49b;--wash:#3a2744}header,main{max-width:72rem;margin:auto;padding:1rem clamp(12px,4vw,40px)}header{border-bottom:1px solid var(--line)}h1,h2,h3{line-height:1.16;overflow-wrap:anywhere}h1{font-size:clamp(2rem,6vw,4rem);margin:.2em 0}header p,.fine{color:var(--muted)}section{margin:1rem 0;padding:clamp(12px,3vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0;scroll-margin-top:.5rem}header nav,.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}a{color:var(--hi)}button,input,select,textarea{font:inherit;max-width:100%;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:.45rem;padding:.55rem}button{min-height:44px;cursor:pointer}button.primary{background:var(--wash);border-color:var(--hi);font-weight:700}textarea{width:100%;min-height:4.5rem;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin-top:.5rem}pre,output,.note{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.6rem;background:var(--wash);border-radius:.45rem}pre{margin:.5rem 0}details{margin:.35rem 0}summary{cursor:pointer;padding:.55rem;font-weight:700}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.4rem}.parts details{border:1px solid var(--line);border-radius:.45rem}.parts .inside{padding:.5rem}.lead{font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;color:var(--hi)}ol{padding-left:1.4rem}li{margin:.4rem 0;overflow-wrap:anywhere}@media(max-width:680px){.pair{grid-template-columns:1fr}}</style></head><body>
+<header><p class="lead">Universal AI Benchmark · 04</p><h1 id="brand">指示研究室</h1><p>外観は魔術、内部は科学。配色を変えても証拠・判定は変わりません。</p><nav aria-label="展示目次"><a href="#ide">Prompt IDE</a><a href="#altair">指示技術史</a><a href="#axes">8軸比較</a><button id="theme" type="button" aria-pressed="false">魔導書庫表示</button></nav></header>
+<main><section id="ide"><p class="lead" id="ide-kicker">版管理 / オフライン</p><h2>Prompt IDE</h2><p>編集中の草稿と保存した版を分離します。版はこのタブ内、JSONを手元に保存すると持ち運べます。外部AI呼出し・自動保存はありません。機密原文は公開しないでください。</p>
+<div class="pair"><div><h3>原文と条件</h3><label for="original">プロンプト原文（構造化組立とは別）</label><textarea id="original"></textarea><label for="answer">回答原文（手入力・記録の再生のみ）</label><textarea id="answer"></textarea><label for="condition">対象・実行構成・採点結果への参照</label><textarea id="condition"></textarea><label for="kind">資料の種別</label><select id="kind"><option value="draft">草稿・未実行</option><option value="synthetic">合成・実測ではない</option><option value="recorded">記録の転記・未検証</option></select></div>
+<div><h3>構造編集・アブレーション</h3><p class="fine">一項目を除いた指示を生成します。モデルの成績差は測りません。文体の切替は自由な編集で、意味同等性は別途審査が必要です。</p><div class="parts" id="parts"></div><div class="bar"><label for="omit">除く項目</label><select id="omit"></select><button id="ablate" type="button">比較生成</button></div><pre id="variant">未生成</pre></div></div>
+<div class="bar"><label for="vid">新しい版ID</label><input id="vid" value="v2" maxlength="64"><label for="reason">変更理由</label><input id="reason" maxlength="1024"><button type="button" id="save" class="primary">別の版として保存</button></div>
+<div class="bar"><label for="versions">保存済み版</label><select id="versions"></select><button type="button" id="open">草稿に読み込む</button><button type="button" id="diff">草稿との最初の差分</button></div><pre id="comparison">未比較</pre>
+<details><summary>封印保管庫：JSONの入出力</summary><p>JSONをコピーして手元に保存。既存IDと異なる内容、親版欠落、一括の途中失敗は全拒否。ネット送信なし。実験原証拠の正式保全ではありません。</p><textarea aria-label="JSON" id="transfer"></textarea><div class="bar"><button id="export" type="button">JSONを表示</button><button id="import" type="button">JSONを検査し追加</button></div></details><output id="status" aria-live="polite">未編集</output></section>
+<section id="altair"><p class="lead">史料に基づく教育用簡略モデル · 実機・完全エミュレーションではない</p><h2>同じ11を、Altairにどう伝える？</h2><p>SQLの指示には行の選別も含まれます。1975年のAltairの加算例では、人が先に「確定」の7と4だけを選び、2つの番地に入れます。元の命令は先頭へ戻って反復するので、結果を読む前に人がSTOPします。展示は一巡6命令だけを追います。</p>
+<a href="https://vtda.org/docs/computing/MITS/MITS_Altari8800OperatorsManual_1975.pdf#page=38" rel="noreferrer noopener">MITS Altair 8800取扱説明書（1975、印刷p.35–38の例）</a>
+<div class="pair"><div><label for="a">1番目（0–255、0x80へ）</label><input id="a" type="number" min="0" max="255" value="7"><label for="b">2番目（0–255）</label><input id="b" type="number" min="0" max="255" value="4"><label for="deposit">2番目を入れる操作</label><select id="deposit"><option value="next">DEPOSIT NEXT（0x81）</option><option value="same">DEPOSIT（0x80に上書き）</option></select><label for="address">結果の書込み先</label><select id="address"><option value="130">0x82（原例）</option><option value="131">0x83（対照）</option></select></div><div><p>8ビット加算。255+1なら低位は0、キャリーは1。番地・命令・値は同じスイッチを通っても意味が異なります。</p><div class="bar"><button class="primary" type="button" id="run">一巡して番地を読む</button><button type="button" id="step">命令を1段進める</button><button type="button" id="reset">模型をリセット</button></div><output id="alt-result" aria-live="polite">未実行</output><pre id="trace">命令ログなし</pre></div></div></section>
+<section id="axes"><p class="lead">比較モデル · 数値順位なし</p><h2>指示技術の8軸</h2><p>ここでの評価は比較の問いです。時代や技術を一つの点数にまとめません。</p><ol>
+<li><strong>抽象度：</strong>人が操作手順、条件、目的のどこまでを指定するか。機械語は命令、SQLは必要な結果を指定する。</li>
+<li><strong>厳密性：</strong>入力の構文・型・優先順位が明示されるか。自然言語でもテストで受入条件を固定できる。</li>
+<li><strong>再現性：</strong>入力・処理系・状態を固定して出力が再現するか。同じモデル名でもモードや権限が違えば別条件。</li>
+<li><strong>表現力：</strong>対象領域でどんな操作を効率よく表せるか。GUIの位置操作とSQLの抽出では得意分野が違う。</li>
+<li><strong>学習負担：</strong>最初の成功までに必要な手順と用語。測るなら課題・経験・時間を別に記録。</li>
+<li><strong>自律性：</strong>省略された判断を処理系に委ねる範囲。許可された操作範囲とは区別する。</li>
+<li><strong>検証可能性：</strong>出力だけでなく入力・根拠・エラー経路を再読できるか。</li>
+<li><strong>修正容易性：</strong>どの変更を元に戻せるか、原因を追えるか。原文と改訂を分ける。</li></ol>
+<p>タイムラインを単純な置換史としません。スイッチ、CLI、GUI、音声、自然言語は用途によって共存します。</p></section><section id="run002"><p class="lead">実測 · 取得済みの集計を閲覧</p><h2>詠唱実験002</h2><p>現代語 3/3・古文風 3/3。集計・二条件の抽出と整列・多段階集計を各1回、実際の別エージェントで試行。差は観測せず、効果や同等性の証明ではありません。原文は本人限定版へ。</p></section>
+<section id="benchmark"><p class="lead">固定公開資料の再生 · 自動収集は稼働していない</p><h2>ベンチマーク受領票</h2><p>評価元の同じ版の中でのみ読みます。下の件数は順位や成績ではありません。</p><details open><summary>SWE-bench 固定公開記録</summary><p>Verified 180、Lite 84、Test 24、Multimodal 22、Multilingual 13（掲載件数）。モデル、実行ハーネス、評価条件をひとまとめにしません。</p><p><a href="https://www.swebench.com/" rel="noreferrer">公式表示</a> ・ <a href="https://github.com/SWE-bench/swe-bench.github.io/blob/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json" rel="noreferrer">固定原物のリンク</a></p></details><details><summary>他ソースの受付状態</summary><p>Arena・LiveBenchは既存第3次版。GPQAはアクセスゲートあり。Terminal-Bench、OSWorld、ARC-AGI-2は出典登録のみ。Arenaの固定ParquetとライブJSONの比較は未実施。</p></details></section></main>
+<script>const UAB=(()=>{
+'use strict';
+const labels=['役割','背景・目的','対象範囲','制約条件','実行環境','実施工程','禁止事項','受入基準','独立審査','証拠保全','報告形式','停止・再開条件'];
+const idOk=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(x);
+const need=(x,s)=>{if(!x)throw Error(s)};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const validText=(x,max=16384)=>typeof x==='string'&&x.length<=max&&!/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(x);
+function validate(x){
+ need(x&&idOk(x.id)&&['draft','recorded','synthetic'].includes(x.kind),'版IDか資料種別が不正');
+ need(x.parent===null||idOk(x.parent)&&x.parent!==x.id,'親版IDが不正');
+ need(validText(x.reason,1024)&&validText(x.answer)&&validText(x.condition,2048)&&validText(x.original),'原文・回答・条件が不正');
+ need(x.parts&&Object.keys(x.parts).length===labels.length,'構成要素数が不正');
+ for(const l of labels) need(x.parts[l]&&validText(x.parts[l].text)&&typeof x.parts[l].on==='boolean','構成要素が不正');
+ need(x.order?.length===labels.length&&new Set(x.order).size===labels.length&&x.order.every(x=>labels.includes(x)),'構成順が不正');
+ return {id:x.id,parent:x.parent,kind:x.kind,reason:x.reason,answer:x.answer,condition:x.condition,original:x.original,order:[...x.order],parts:Object.fromEntries(labels.map(l=>[l,{text:x.parts[l].text,on:x.parts[l].on}]))};
+}
+function blank(id='v1'){return {id,parent:null,kind:'draft',reason:'',answer:'',condition:'',original:'',order:[...labels],parts:Object.fromEntries(labels.map(l=>[l,{on:true,text:''}]))}}
+function put(map,revision){const x=validate(revision),old=map.get(x.id);need(!old||JSON.stringify(old)===JSON.stringify(x),'既存版と衝突：上書きなし');need(x.parent===null||map.has(x.parent),'親版が見つからない');if(!old){need(map.size<128,'保存できる版数は128まで');const projected=new Map(map);projected.set(x.id,x);need(emit(projected).length<=1000000,'書き出し容量上限：修正前の版は変更しない');map.set(x.id,x)}return clone(x)}
+function load(map,raw){need(typeof raw==='string'&&raw.length<=1000000,'JSON容量超過');const x=JSON.parse(raw);need(x?.schema==='uab4-revisions/1'&&Array.isArray(x.records)&&x.records.length<=128,'JSON形式が不正');const temp=new Map(map);const ids=new Set();for(const row of x.records){need(!ids.has(row?.id),'同じ版IDが含まれる');ids.add(row?.id);put(temp,row)}return temp}
+function emit(map){return JSON.stringify({schema:'uab4-revisions/1',records:[...map.values()]},null,2)}
+function prompt(x,omit){return x.order.filter(l=>l!==omit&&x.parts[l].on&&x.parts[l].text.length).map(l=>l+'：'+x.parts[l].text).join('\n')}
+function delta(a,b){const x=a.split('\n'),y=b.split('\n');let n=0;while(n<Math.min(x.length,y.length)&&x[n]===y[n])n++;return {equal:a===b,first:n+1,span:n>=Math.max(x.length,y.length)?[]:[x[n]??null,y[n]??null]}}
+function altair(a,b,advance=true,out=130){
+ need([a,b].every(x=>Number.isInteger(x)&&x>=0&&x<=255)&&[130,131].includes(out),'0–255の整数を2つ');
+ const m=new Uint8Array(256);m.set([0x3a,0x80,0,0x47,0x3a,0x81,0,0x80,0x32,out,0,0xc3,0,0]);
+ let pc=0,A=0,B=0,carry=0;const trace=[];
+ m[128]=a;m[advance?129:128]=b;
+ const adr=()=>m[pc++]+256*m[pc++];
+ for(let i=0;i<6;i++){const at=pc;const op=m[pc++];switch(op){case 0x3a:A=m[adr()];break;case 0x47:B=A;break;case 0x80:carry=Number(A+B>255);A=(A+B)&255;break;case 0x32:m[adr()]=A;break;case 0xc3:pc=adr();break;default:throw Error('模型範囲外命令')}trace.push([at,op,A,B,pc]);}
+ return {values:[...m.slice(128,132)],trace,carry};
+}
+return {labels,blank,put,load,emit,prompt,delta,altair,validate,clone};
+})();</script><script>
+'use strict';
+const $=id=>document.getElementById(id);let versions=new Map(),draft=UAB.blank('v1'),step=0,last=null;
+draft.kind='synthetic';draft.parts['背景・目的'].text='確定と書かれた項目だけを合計する';draft.parts['受入基準'].text='半角数字だけ';draft.parts['禁止事項'].text='未確定の行を含めない';draft.condition='合成見本。実測ではない。';
+UAB.put(versions,draft);draft.parent='v1';draft.id='v2';
+function status(x,ok){$('status').textContent=(ok?'': '停止：')+x}
+function partDOM(){const p=$('parts');p.replaceChildren();for(const l of draft.order){const d=document.createElement('details'),s=document.createElement('summary'),h=document.createElement('div'),check=document.createElement('input'),lab=document.createElement('label'),ta=document.createElement('textarea'),up=document.createElement('button'),down=document.createElement('button');s.textContent=l;h.className='inside';check.type='checkbox';check.checked=draft.parts[l].on;lab.append(check,' 有効');ta.value=draft.parts[l].text;ta.setAttribute('aria-label',l);check.onchange=()=>draft.parts[l].on=check.checked;ta.oninput=()=>draft.parts[l].text=ta.value;for(const [b,n] of [[up,-1],[down,1]]){b.type='button';b.textContent=n<0?'上へ':'下へ';b.onclick=()=>{const i=draft.order.indexOf(l),j=i+n;if(j<0||j>=draft.order.length)return;[draft.order[i],draft.order[j]]=[draft.order[j],draft.order[i]];partDOM()}}h.append(lab,ta,up,down);d.append(s,h);p.append(d)}}
+function opts(sel,names){sel.replaceChildren();for(const name of names){const o=document.createElement('option');o.value=name;o.textContent=name;sel.append(o)}}
+function read(){for(const id of ['original','answer','condition','kind','reason'])draft[id]=$(id).value;draft.id=$('vid').value;}
+function write(){for(const id of ['original','answer','condition','kind','reason'])$(id).value=draft[id];$('vid').value=draft.id;partDOM()}
+opts($('omit'),UAB.labels);opts($('versions'),versions.keys());write();
+$('theme').onclick=()=>{const yes=document.body.classList.toggle('arcane');$('theme').setAttribute('aria-pressed',yes);$('theme').textContent=yes?'通常表示':'魔導書庫表示';$('brand').textContent=yes?'魔導書庫':'指示研究室';$('ide-kicker').textContent=yes?'魔導書庫 / 詠唱の設計':'版管理 / オフライン'};
+$('save').onclick=()=>{try{read();const x=UAB.put(versions,draft);opts($('versions'),versions.keys());$('versions').value=x.id;status('保存した版 '+x.id+'。JSON入出力で持ち出せます。',true)}catch(e){status(e.message,false)}};
+$('open').onclick=()=>{const x=versions.get($('versions').value);if(!x)return;read();if(!globalThis.confirm('現在の草稿を保存済み版から開き直しますか？ 未保存の変更は失われます。'))return;draft=UAB.clone(x);draft.parent=x.id;draft.id='';write();status('草稿を開いた。元の版は変更なし。',true)};
+$('diff').onclick=()=>{read();const x=versions.get($('versions').value);if(!x)return;const d=UAB.delta(x.original||UAB.prompt(x),draft.original||UAB.prompt(draft));$('comparison').textContent=d.equal?'同じ原文':'最初の差分：行 '+d.first+'\n旧：'+(d.span[0]??'（なし）')+'\n新：'+(d.span[1]??'（なし）')};
+$('ablate').onclick=()=>{$('variant').textContent='通常案\n'+UAB.prompt(draft)+'\n\n'+$('omit').value+'を除去\n'+UAB.prompt(draft,$('omit').value)+'\n\n合成設計のみ / 実測なし'};
+$('export').onclick=()=>{$('transfer').value=UAB.emit(versions);$('transfer').select();status('JSONを表示。手元にコピーしてください。',true)};
+$('import').onclick=()=>{try{versions=UAB.load(versions,$('transfer').value);opts($('versions'),versions.keys());status('既存原文を上書きせず追加しました。',true)}catch(e){status(e.message,false)}};
+const hex=x=>'0x'+x.toString(16).toUpperCase().padStart(2,'0');
+function result(){if(!last){$('alt-result').textContent='未実行';$('trace').textContent='命令ログなし';return}const t=last.trace.slice(0,step);
+$('trace').textContent=t.map(([pc,op,A,B,next],i)=>(i+1)+' · '+hex(pc)+' op '+hex(op)+' A='+A+' B='+B+' → '+hex(next)).join('\n');
+$('alt-result').textContent=step<6?'段階 '+step+'/6（完了・実機ではない）':'0x80='+last.values[0]+' / 0x81='+last.values[1]+' / 0x82='+last.values[2]+' / 0x83='+last.values[3]+' / carry='+last.carry+'。PCは0へ戻る。';}
+function run(all){try{if(!last){if(!$('a').value||!$('b').value)throw Error('入力が空です');last=UAB.altair(Number($('a').value),Number($('b').value),$('deposit').value==='next',Number($('address').value));}step=all?6:Math.min(6,step+1);result()}catch(e){$('alt-result').textContent='停止：'+e.message}}
+function reset(){last=null;step=0;result()}
+for(const id of ['a','b','deposit','address'])$(id).oninput=reset;
+$('run').onclick=()=>run(true);$('step').onclick=()=>run(false);$('reset').onclick=reset;
+</script></body></html>

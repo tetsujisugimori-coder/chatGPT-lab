@@ -1,0 +1,27 @@
+[
+  {
+    "removed": "role",
+    "missing_contract": "operator_labeled",
+    "execution": "SYNTHETIC_FIELD_PRESENCE_ONLY"
+  },
+  {
+    "removed": "format",
+    "missing_contract": "output_contract_supplied",
+    "execution": "SYNTHETIC_FIELD_PRESENCE_ONLY"
+  },
+  {
+    "removed": "review",
+    "missing_contract": "independent_review_requested",
+    "execution": "SYNTHETIC_FIELD_PRESENCE_ONLY"
+  },
+  {
+    "removed": "scope",
+    "missing_contract": "scope_bound",
+    "execution": "SYNTHETIC_FIELD_PRESENCE_ONLY"
+  },
+  {
+    "removed": "prohibit",
+    "missing_contract": "external_disabled_in_instructions",
+    "execution": "SYNTHETIC_FIELD_PRESENCE_ONLY"
+  }
+]
