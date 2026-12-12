@@ -1,0 +1,231 @@
+{
+  "schema": "ihm-v0.1",
+  "status": "研究展示・書誌初稿",
+  "records": [
+    {
+      "id": "IHM-01",
+      "date": "1768–1774",
+      "title": "自動人形の機械制御",
+      "people": "Jaquet-Drozら",
+      "medium": "時計仕掛け",
+      "role": "設定",
+      "fact": "博物館所蔵の「書く人・描く人・音楽家」は機械仕掛けで動く。文章を出力しても、自然言語を理解するわけではない。",
+      "source": "https://www.mahn.ch/en/expositions/automates-jaquet-droz",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-02",
+      "date": "1801（CHM年表）",
+      "title": "ジャカード織機",
+      "people": "Joseph-Marie Jacquard",
+      "medium": "穴カードの連鎖",
+      "role": "命令",
+      "fact": "カードの穴配置は、通した緯糸ごとにどの経糸を上げるかを制御する。",
+      "source": "https://www.computerhistory.org/storageengine/punched-cards-control-jacquard-loom/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-03",
+      "date": "1890（米国勢調査）",
+      "title": "Hollerithの集計",
+      "people": "Herman Hollerith",
+      "medium": "穴カード",
+      "role": "データ",
+      "fact": "穴は調査回答などを記録し、集計機は電気的に読み取る。同じ穴カードでも織機の制御カードとは役割が違う。",
+      "source": "https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-04",
+      "date": "1943（CHM年表）",
+      "title": "Relay Interpolator",
+      "people": "Bell Labs / George Stibitz",
+      "medium": "紙テープ",
+      "role": "命令",
+      "fact": "紙テープでプログラムできるリレー式計算機。紙テープという媒体そのものが命令を意味するわけではない。",
+      "source": "https://www.computerhistory.org/timeline/1943/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-05",
+      "date": "1944（CHM年表）",
+      "title": "Colossus・Harvard Mark I",
+      "people": "Tommy Flowers / Howard Aiken・IBM",
+      "medium": "紙テープ（Colossusの入力）",
+      "role": "データ",
+      "fact": "電子式Colossusは紙テープを読んだ。同時期のMark Iはリレー式で、電子式への一律の置き換えではなかった。",
+      "source": "https://www.computerhistory.org/timeline/1944/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-06",
+      "date": "1950年代（開発）",
+      "title": "FORTRAN",
+      "people": "IBM / John Backusら",
+      "medium": "ソースコード",
+      "role": "命令",
+      "fact": "数式や処理手順をソースで表し、機械が実行できる形式へコンパイラで変換する。",
+      "source": "https://softwarepreservation.computerhistory.org/FORTRAN/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-07",
+      "date": "1959–1960（初期）",
+      "title": "COBOL",
+      "people": "委員会・参加機関",
+      "medium": "ソースコード",
+      "role": "命令",
+      "fact": "業務用の言語で、対応処理系を備える機種間の移植を目指した。あらゆる実装の互換を保証したわけではない。",
+      "source": "https://www.computerhistory.org/timeline/1960/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-08",
+      "date": "1960（論文）",
+      "title": "Lisp",
+      "people": "John McCarthy",
+      "medium": "記号式",
+      "role": "命令",
+      "fact": "記号式の処理と関数を扱ったMcCarthyの論文。ここでは言語の起源を一点に決めず、論文の年を示す。",
+      "source": "https://www-formal.stanford.edu/jmc/recursive/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-09",
+      "date": "1964（DTSS）",
+      "title": "BASIC",
+      "people": "Kemeny・Kurtzと学生ら",
+      "medium": "端末・ソースコード",
+      "role": "命令",
+      "fact": "Dartmouthの時分割システムで利用された。最初に誰がRUNしたかはこの展示では確定しない。",
+      "source": "https://exhibits.library.dartmouth.edu/s/dtss/page/people",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-10",
+      "date": "1966（論文）",
+      "title": "ELIZA",
+      "people": "Joseph Weizenbaum",
+      "medium": "自然言語入力とスクリプト",
+      "role": "規則",
+      "fact": "キーワード・局所文脈・変換規則による対話。自然言語が入り口でも、生成AIと同じ機構ではない。",
+      "source": "https://doi.org/10.1145/365153.365168",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-11",
+      "date": "1968（実演）",
+      "title": "NLSとグラフィカルな操作",
+      "people": "Douglas Engelbart・SRIチーム",
+      "medium": "画面・ポインタ・キーボード",
+      "role": "命令",
+      "fact": "NLSの実演をGUIの先行例として紹介。「唯一の発明者」「世界初」の主張ではない。",
+      "source": "https://www.dougengelbart.org/mousesite/1968Demo.html",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-12",
+      "date": "1968–1973（回顧の対象）",
+      "title": "Unixシェル・コマンドライン",
+      "people": "Bell Labs / Ritchie・Thompsonら",
+      "medium": "文字コマンド",
+      "role": "命令",
+      "fact": "シェルはコマンドを解釈してプログラムを起動する。コマンド列を再利用するシェルスクリプトと対話入力は区別する。",
+      "source": "https://pdos.csail.mit.edu/6.828/2009/readings/ritchie79evolution.html",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-13",
+      "date": "1970年代初期（開発）",
+      "title": "C",
+      "people": "Dennis Ritchie",
+      "medium": "ソースコード",
+      "role": "命令",
+      "fact": "初期Unixを記述するためのシステム実装言語として発展した。",
+      "source": "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.pdf",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-14",
+      "date": "1974（論文）",
+      "title": "SEQUEL・SQLへの系譜",
+      "people": "Chamberlin / Boyce",
+      "medium": "定型の照会言語",
+      "role": "目的",
+      "fact": "関係データベースから必要な結果を指定する宣言型の例。日常英語そのものではない。",
+      "source": "https://research.ibm.com/publications/sequel-a-struciured-english-query-language",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-15",
+      "date": "1975（雑誌掲載）",
+      "title": "Altair 8800・スイッチ入力",
+      "people": "MITS",
+      "medium": "前面スイッチ・ランプ",
+      "role": "命令",
+      "fact": "初期構成の操作パネル。機械語はCPU向け命令、アセンブリはニーモニック等を変換する記述、スイッチは入力手段。",
+      "source": "https://www.computerhistory.org/timeline/1975/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-16",
+      "date": "1984（書籍）",
+      "title": "MYCIN・エキスパートシステム",
+      "people": "Stanford Heuristic Programming Project",
+      "medium": "知識ベースと推論規則",
+      "role": "規則",
+      "fact": "条件付き規則を扱う歴史的研究。年月は書籍の刊行であり、開発開始年ではない。",
+      "source": "https://people.dbmi.columbia.edu/~ehs7001/Buchanan-Shortliffe-1984/MYCIN%20Book.htm",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-17",
+      "date": "現行の例（発明年ではない）",
+      "title": "操作マクロ",
+      "people": "Microsoft Excel",
+      "medium": "操作の記録と再生",
+      "role": "命令",
+      "fact": "定型操作を記録して再実行する。UIで操作することと、操作列を機械に保存して再生することは別。",
+      "source": "https://support.microsoft.com/en-us/excel/automate-tasks-with-the-macro-recorder",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-18",
+      "date": "2011（iPhone 4Sの発表）",
+      "title": "Siri・音声アシスタント",
+      "people": "Apple",
+      "medium": "音声・自然言語",
+      "role": "目的",
+      "fact": "音声による端末機能の呼出し。可能な操作はサービスと利用者の許可に依存する。",
+      "source": "https://www.apple.com/uk/newsroom/2011/10/04Apple-Launches-iPhone-4S-iOS-5-iCloud/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-19",
+      "date": "2022（公開紹介）",
+      "title": "ChatGPT・生成AIへの指示",
+      "people": "OpenAI",
+      "medium": "自然言語の会話",
+      "role": "目的",
+      "fact": "対話文脈を使って回答を生成する。厳密な形式で入力したことが正しい出力を保証するわけではない。",
+      "source": "https://openai.com/index/chatgpt/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    },
+    {
+      "id": "IHM-20",
+      "date": "2025（製品紹介）",
+      "title": "Codex・作業委任",
+      "people": "OpenAI",
+      "medium": "自然言語・ツール",
+      "role": "目的・制約",
+      "fact": "目標から複数の操作へ分解する製品例。公開年はエージェントの起源ではない。権限・ログ・独立検証は別評価。",
+      "source": "https://openai.com/index/introducing-codex/",
+      "rights": "自作要約・出典リンクのみ。原資料、画像、コードの転載許諾は未確認。"
+    }
+  ],
+  "rightsNotes": {
+    "CHMサイト": "https://computerhistory.org/terms/",
+    "CHMデータAPI（今回未利用）": "https://dev.computerhistory.org/policy",
+    "MahN複製窓口": "https://www.mahn.ch/en/collections-1"
+  }
+}

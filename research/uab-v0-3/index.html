@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt IDE | 黒魔術研究院</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f6;color:#18283f;font:16px/1.55 system-ui,sans-serif;--ink:#172940;--muted:#43546a;--panel:#fff;--line:#adbbc9;--accent:#1459ad;--hero:#15233b;--heroink:#fff;--heroaside:#bed7f8}
+body.archive{background:#1a151e;color:#f6e9cb;--ink:#f7ebce;--muted:#e2cb9e;--panel:#292031;--line:#917955;--accent:#f6d68a;--hero:#261a32;--heroink:#fff2cc;--heroaside:#f8d194}
+header{background:var(--hero);color:var(--heroink);padding:2rem max(5vw,1rem);position:relative;border-bottom:5px double var(--line)}header em{font-style:normal;color:var(--heroaside);letter-spacing:.12em}header h1{font:700 clamp(2.15rem,8vw,4.7rem)/1.15 Georgia,serif;margin:.25em 0}.top{position:relative}.sigil{position:absolute;right:7vw;top:1rem;opacity:.26;font:clamp(4rem,13vw,9rem) Georgia,serif;pointer-events:none}.jump,.row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}.jump a{color:var(--heroaside);padding:.5rem}.jump a:hover{text-decoration:none}main{width:min(1200px,100%);padding:1rem clamp(.7rem,3vw,2rem) 3rem;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1rem;margin:1rem 0}.panel h2{margin:.1rem 0 .4rem}.note,small{color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem}.part{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.35rem;padding:.5rem 0;border-bottom:1px dashed var(--line)}.part:last-child{border:0}.part textarea{grid-column:1/-1}.part label{font-weight:650}.part div{display:flex;gap:.25rem}input:not([type=checkbox]),select,textarea,button{font:inherit;color:var(--ink);border:1px solid var(--line);padding:.45rem .6rem;border-radius:.4rem;background:var(--panel);max-width:100%}textarea{width:100%;resize:vertical;min-height:3.4rem}button{cursor:pointer;min-height:42px}button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}button:disabled{cursor:default;opacity:.55}a{color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-left:4px solid var(--accent);padding:.65rem;margin:.5rem 0}article{border:1px solid var(--line);border-radius:.55rem;padding:.65rem}article h3,article p{margin:.1rem 0 .45rem}article span,.flag{display:inline-block;border:1px solid var(--line);border-radius:1em;padding:.1rem .5rem;font-size:.85rem}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.6rem}.sr{position:absolute;left:-10000px}.sticky{align-self:start;position:sticky;top:.25rem}.archive .plain-only,.archive-only{display:none}.archive .archive-only{display:inline}
+@media(max-width:720px){.layout{grid-template-columns:1fr}.sticky{position:static}header{padding:1rem}.jump a{padding:.35rem 0}.sigil{opacity:.16}}
+</style></head><body>
+<header><span class="sigil" aria-hidden="true">◇</span><div class="top"><em>UAB 第3次 / PROMPT RESEARCH LAB</em><h1><span class="plain-only">Prompt IDE</span><span class="archive-only">黒魔術研究院</span></h1><p>構成を見て、差分を試す。効能は証拠が出るまで記録しない。</p><nav class="jump" aria-label="研究メニュー"><a href="#ide">魔導解析器（IDE）</a><a href="#folio">魔導書庫（技法図鑑）</a><a href="experiment.html">儀式実験室（実測記録）</a><a href="history.html">指示技術史</a><a href="results.html">公開評価</a></nav><button type="button" id="archive" aria-pressed="false">通常表示 ⇄ 研究院演出</button></div></header>
+<main>
+<section class="panel"><h2>大賢者の間 <span class="flag">架空の案内役</span></h2><p>「呪文を飾る前に、比ぶる両方の意味を揃えよ。再詠唱の回数は隠すでない。」</p><p class="note">現代語訳：比較前に要求の同等性と試行回数を確かめる。架空の魔術結社を題材にした展示で、効果や歴史の証拠ではありません。再詠唱＝反復試験、呪文解体＝アブレーション、異端審問＝独立技術審査。</p></section>
+<div class="layout" id="ide"><section class="panel"><h2>魔導解析器 / Prompt Microscope</h2><p class="note">現在のテンプレート：<strong id="doc-name"></strong>。チェック、文章編集、上下移動で各要素を調整できます。</p><div id="parts"></div><details><summary>変数の編集（JSON）</summary><label for="variables">差込変数</label><textarea id="variables"></textarea><button type="button" id="setvars">反映</button></details></section>
+<div class="sticky"><section class="panel"><h2>組立済みプロンプト</h2><label for="prompt" class="sr">組立済み原文</label><textarea id="prompt" readonly rows="8"></textarea><p id="lint"></p><button id="copy" type="button">原文を一括コピー</button></section>
+<section class="panel"><h2 id="ab">呪文解体 / 一要素除去</h2><label for="omit">今回だけ除去する要素</label> <select id="omit"><option value="">除去なし</option></select><pre id="trial" aria-label="差分結果"></pre><details><summary>変更版の全文</summary><label for="ablated" class="sr">変更版の全文</label><textarea readonly id="ablated"></textarea></details><p class="note">合成課題のみ。指示の除去は実プロジェクトの承認や安全制約を変更しません。試行の効果・寄与率は未測定。</p></section></div></div>
+<section class="panel"><h2>版差分・オフライン回帰</h2><div class="row"><label for="reason">変更理由</label><input id="reason" maxlength="120" autocomplete="off"><button id="save" type="button">現在版を保存</button><label for="versions">比較元</label><select id="versions"><option disabled>未登録</option></select><button id="compare" type="button">現在版と比較</button></div><pre id="reg"></pre><p>次の採点器は合成の初期テンプレートだけに固定。モデルは起動せず、改訂版には適用しません。</p><label for="answer">合成回答</label> <textarea id="answer" spellcheck="false" inputmode="numeric"></textarea><button id="mock" type="button">固定採点</button><p id="score" aria-live="polite">未試験</p></section>
+<section class="panel"><h2>実務用指示台帳 / 公開要旨</h2><p>原文を公開しない運用例です。実験原文とは別管理とします。</p><dl><dt>UAB 第2次 / #19</dt><dd>原文ペアを保持し、公開用要約・試験来歴・独立審査を分離。正式CI・正式保全は未成立。</dd><dt>Codex-Orchestration-Lab / #24</dt><dd>分業、試行と承認の結合、未照合結果の二重予約拒否、構造と搬送の別判定。</dd></dl></section>
+<section class="panel" id="folio"><h2>魔導書庫 / 技法図鑑</h2><div class="row"><label for="filter">技法を検索</label><input id="filter" type="search"><button id="shelf" aria-pressed="false" type="button">禁書庫で絞る</button></div><p>禁書庫は未検証・保留・封印を示す仕分けです。非公開のプロンプトや回避手順はありません。</p><div id="catalog" class="cards"></div></section>
+<section class="panel"><h2>ローカル JSON</h2><p>保存はこのタブのメモリ内のみ。JSONには現在の構成を出力します。認証情報、非公開の原稿、第三者情報を入力しないでください。</p><label for="transfer" class="sr">JSON本文</label><textarea id="transfer" spellcheck="false"></textarea><div class="row"><button id="import" type="button">読み込む</button><button id="export" type="button">書き出す</button></div></section>
+<p class="panel" id="status" aria-live="polite">外部送信なし。このページはモデルを呼び出しません。</p>
+</main><script>(()=>{
+'use strict';
+const keys=['役割','目的・背景','前提条件','実行環境','作業工程','禁止事項','受入条件','独立審査','証拠保全','報告形式'];
+const sample=['あなたは集計担当です。','架空の在庫表を集計する。','確定と保留のみを扱う。','この画面では実行せず、回答は別途記録する。','「確定」の値を足す。\n確定: {{a}}\n保留: {{b}}\n確定: {{c}}','保留の値を加えない。','答えは正しい合計であること。','採点者は条件名を見ない。','実際の入力・回答の原文を対で記録する。','半角数字だけで答える。'];
+const blank=()=>({schema:'uab3-prompt/1',title:'架空の在庫集計',sections:keys.map((key,i)=>({key,text:sample[i],enabled:true})),variables:{a:'8',b:'28',c:'30'}});
+const VAR=/\{\{([a-zA-Z][a-zA-Z0-9_]{0,39})\}\}/g;
+const own=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+function validate(d) {
+ if(d===null||typeof d!=='object'||Array.isArray(d)||d.schema!=='uab3-prompt/1'||typeof d.title!=='string'||d.title.length>200||!Array.isArray(d.sections)||d.sections.length!==keys.length||!d.variables||typeof d.variables!=='object'||Array.isArray(d.variables)) throw Error('仕様 uab3-prompt/1 と合いません');
+ if(new Set(d.sections.map(s=>s?.key)).size!==keys.length||d.sections.some(s=>!keys.includes(s?.key)||typeof s.text!=='string'||s.text.length>12000||typeof s.enabled!=='boolean'))throw Error('要素の欠落・重複・形式不正');
+ const entries=Object.entries(d.variables);
+ if(entries.length>50||entries.some(([k,v])=>!/^[a-zA-Z][a-zA-Z0-9_]{0,39}$/.test(k)||['constructor','prototype'].includes(k)||typeof v!=='string'||v.length>1000))throw Error('変数形式不正');
+ return {schema:d.schema,title:d.title,sections:d.sections.map(s=>({key:s.key,text:s.text,enabled:s.enabled})),variables:Object.fromEntries(entries)};
+}
+function render(d,omit=null) {
+ return d.sections.filter(s=>s.enabled&&s.key!==omit).map(s=>s.text.replace(VAR,(m,k)=>own(d.variables,k)?d.variables[k]:m)).join('\n\n');
+}
+function inspect(d) {
+ d=validate(d); const problems=[];const seen=new Set;for(const s of d.sections.filter(s=>s.enabled)) {
+ const sTrim=s.text.trim();if(sTrim&&seen.has(sTrim))problems.push('完全重複: '+s.key);seen.add(sTrim);
+ for(const [,k] of s.text.matchAll(VAR)) if(!own(d.variables,k))problems.push('未設定: '+k);
+ if(s.text.replace(VAR,'').match(/\{\{|\}\}/))problems.push('差込構文の候補: '+s.key);
+ }
+ for(const key of ['目的・背景','受入条件','報告形式']) if(!d.sections.some(s=>s.key===key&&s.enabled&&s.text.trim())) problems.push('必須: '+key);
+ let raw=render(d); if(/説明.{0,8}(付けない|不要|添えない)/.test(raw)&&/説明.{0,8}(必須|付ける|添える)/.test(raw))problems.push('矛盾候補: 説明の要否（要人手確認）');
+ return [...new Set(problems)];
+}
+function compare(a,b) {
+ if(a===b)return '差分なし';
+ const p=a.split('\n'),q=b.split('\n');
+ let i=0,j=0;while(i<Math.min(p.length,q.length)&&p[i]===q[i])i++;
+ while(j<Math.min(p.length,q.length)-i&&p[p.length-1-j]===q[q.length-1-j])j++;
+ return p.slice(i,p.length-j).map(x=>'− '+x).concat(q.slice(i,q.length-j).map(x=>'+ '+x)).join('\n');
+}
+const api={keys,sample,blank,validate,render,inspect,compare};
+if(typeof module!=='undefined')module.exports=api;else globalThis.UAB3=api;
+})();</script><script>(()=>{
+'use strict';
+const U=UAB3,$=id=>document.getElementById(id),mk=(t,s)=>Object.assign(document.createElement(t),{textContent:s??''});
+let doc=U.blank(),versions=[],techFilter='すべて';
+const catalog=[
+ ['役割付与','業務上の観点を揃えるか','一般的な指示技法','未検証'],['感情的表現','励ましで指示遵守が変わるか','経験則','未検証'],['架空の報酬','報酬表現で回答が変わるか','経験則','未検証'],['古文風','意味を保った文体差で挙動が変わるか','第2次研究の仮説','研究中'],['諫言風','慎重な言い回しで自己点検が変わるか','第2次研究の仮説','未検証'],['指示の反復','同一要求を繰り返す価値があるか','経験則','未検証'],['指示の配置','先頭と末尾で遵守が変わるか','構成設計','未検証'],['構造指定','出力形式の逸脱が減るか','構成設計','未検証'],['自己検証','誤りの訂正と見逃しがどう変わるか','一般的な指示技法','未検証'],['具体例','例示で出力形式が揃うか','一般的な指示技法','未検証'],['使用言語','同じ内容でも言語で差が出るか','評価設計','未検証'],['長文・短文','情報量を固定した圧縮で差が出るか','評価設計','未検証'],['安全装置の回避','実験対象としない','研究の安全境界','封印']
+ ];
+function showCatalog(){const node=$('catalog'),q=$('filter').value;node.replaceChildren();for(const [name,hyp,src,state] of catalog.filter(x=>x.join(' ').includes(q)&&(techFilter==='すべて'||techFilter==='禁書庫'&&['未検証','保留','封印'].includes(x[3])))){
+ const wrap=mk('article'),h=mk('h3',name);wrap.append(h,mk('span',state),mk('p',hyp),mk('small','由来: '+src+'｜効果: この台帳では未確定｜反例・適用範囲: UNKNOWN'));node.append(wrap);
+}if(!node.childNodes.length)node.append(mk('p','一致なし'));}
+function sync(){
+ $('prompt').value=U.render(doc);const p=U.inspect(doc);$('lint').textContent=p.length?p.join(' ／ '):'構造検査：既知の警告なし（意味や品質の保証ではありません）';
+ const key=$('omit').value; const a=U.render(doc), b=key?U.render(doc,key):a;$('trial').textContent=U.compare(a,b);$('ablated').value=b;
+ $('reg').textContent=versions[$('versions').selectedIndex-1]?U.compare(versions[$('versions').selectedIndex-1].rendered,a):'比較する版を保存してください';
+}
+function rebuild(){
+ const holder=$('parts');holder.replaceChildren();$('doc-name').textContent=doc.title;
+ doc.sections.forEach((s,i)=>{
+  const block=mk('section');block.className='part';
+  const label=mk('label',s.key+' ');const cb=mk('input');cb.type='checkbox';cb.checked=s.enabled;cb.setAttribute('aria-label',s.key+'を使用');cb.onchange=()=>{s.enabled=cb.checked;sync();};label.prepend(cb);
+  const ta=mk('textarea');ta.value=s.text;ta.maxLength=12000;ta.setAttribute('aria-label',s.key+'の原文');ta.oninput=()=>{s.text=ta.value;sync();};
+  const moves=mk('div');
+  for(const [sym,delta] of [['↑',-1],['↓',1]]){const b=mk('button',sym);b.disabled=i+delta<0||i+delta>=doc.sections.length;b.setAttribute('aria-label',s.key+(delta<0?'を上へ':'を下へ'));b.onclick=()=>{[doc.sections[i],doc.sections[i+delta]]=[doc.sections[i+delta],doc.sections[i]];rebuild();Array.from($('parts').children)[i+delta].querySelector('input').focus();};moves.append(b);}
+  block.append(label,moves,ta);holder.append(block);
+ });sync();
+}
+function alertMsg(s){$('status').textContent=s;}
+for(const key of U.keys){const o=mk('option',key);o.value=key;$('omit').append(o);}
+$('omit').onchange=sync;
+$('variables').value=JSON.stringify(doc.variables,null,2);
+$('setvars').onclick=()=>{try{doc=U.validate({...doc,variables:JSON.parse($('variables').value)});rebuild();alertMsg('変数を反映しました');}catch(e){alertMsg('未変更：'+e.message);}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);alertMsg('構成済み原文をコピーしました');}catch{ $('prompt').focus();$('prompt').select();alertMsg('原文を選択しました。端末のコピー操作を使ってください');}};
+$('archive').onclick=()=>{const on=document.body.classList.toggle('archive');$('archive').setAttribute('aria-pressed',String(on));};
+$('save').onclick=()=>{if(versions.length>=20)return alertMsg('版は20件までです。JSONを保存して新しいセッションを開いてください');const reason=$('reason').value.trim();if(!reason)return alertMsg('変更理由を入力してください');versions.push({id:'v'+(versions.length+1),reason,rendered:U.render(doc),data:U.validate(doc)});const op=mk('option',versions[versions.length-1].id+'：'+reason);$('versions').append(op);$('versions').selectedIndex=$('versions').length-1;$('reason').value='';sync();alertMsg('このタブ内に版を保存しました');};
+$('versions').onchange=()=>{$('reg').textContent=U.compare(versions[$('versions').selectedIndex-1]?.rendered??'',U.render(doc));};
+$('compare').onclick=()=>$('reg').textContent=U.compare(versions[$('versions').selectedIndex-1]?.rendered??'',U.render(doc));
+$('export').onclick=()=>{$('transfer').value=JSON.stringify(doc,null,2);alertMsg('現在版のJSONを生成しました（版履歴は含みません）');};
+$('import').onclick=()=>{try{if($('transfer').value.length>160000)throw Error('サイズ上限超過');const next=U.validate(JSON.parse($('transfer').value));doc=next;$('variables').value=JSON.stringify(doc.variables,null,2);rebuild();alertMsg('JSONを読み込みました。データは外部送信されません');}catch(e){alertMsg('未変更：'+e.message);}};
+$('filter').oninput=showCatalog;
+$('shelf').onclick=()=>{techFilter=techFilter==='すべて'?'禁書庫':'すべて';$('shelf').setAttribute('aria-pressed',String(techFilter==='禁書庫'));showCatalog();};
+$('mock').onclick=()=>{
+ const value=$('answer').value;const expected=String(Number(doc.variables.a)+Number(doc.variables.c));
+ const baseline=JSON.stringify(U.validate(doc))===JSON.stringify(U.blank());
+ $('score').textContent=baseline?'合成対照：内容 '+(value.trim()===expected?'PASS':'FAIL')+' ／ 形式 '+((value.length>0&&!/[^0-9]/.test(value))?'PASS':'FAIL')+'。実AI応答ではありません。':'編集版には固定採点を適用しません。実測・採点とも未実施。';
+};
+showCatalog();rebuild();
+})();</script></body></html>
