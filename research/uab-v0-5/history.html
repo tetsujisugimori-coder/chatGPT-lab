@@ -76,7 +76,7 @@ for(const [year,title,desc,url] of sources){const block=document.createElement('
 function paint(){
  const mode=$('mode').value,m=modes[mode],x=simulate(mode,['A','B','C'].map(k=>$(k).checked),$('fault').checked);
  $('status').textContent=m[1]+' · '+seen+' / '+x.events.length;$('human').textContent=m[2];$('machine').textContent=m[3];$('instruction').textContent=x.instruction;$('trace').textContent=x.events.slice(0,seen).join('\n')||'未実行';
- $('result').textContent=seen<x.events.length?'結果は未確認':x.out===null?'停止（出力なし）｜照合値 '+x.want:'出力 '+x.out+' ｜ 参照 '+x.want+(x.out===x.want?' ｜ 一致':' ｜ 不一致');
+ $('result').textContent=seen<x.events.length?'結果は未確認':x.out===null?'停止（出力なし）｜照合値 '+x.want:'出力 '+x.out+' ｜ 参照 '+x.want+(x.out===x.want?($('fault').checked?' ｜ 値のみ一致・故障あり':' ｜ 一致'):' ｜ 不一致');
  $('fix').textContent=seen===x.events.length&&(x.out!==x.want||$('fault').checked)?'修正候補：'+x.fix:'';
  $('axlist').replaceChildren(...axes.map((a,i)=>{const li=document.createElement('li');li.textContent=a+' → '+m[4+i];return li}));
 }
